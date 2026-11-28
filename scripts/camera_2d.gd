@@ -8,6 +8,10 @@ var last_position := Vector2.ZERO
 func _ready() -> void:
 	global_position = player.global_position
 
+func _process(_delta: float) -> void:
+	offset.x = Global.ScreenShake * randf_range(-1,1) * 3
+	offset.y = Global.ScreenShake * randf_range(-1,1) * 3
+
 func _physics_process(delta: float) -> void:
 	var currentPosition
 	

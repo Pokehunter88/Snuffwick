@@ -253,6 +253,13 @@ func die():
 	fx.restart()
 	fx.finished.connect(fx.queue_free)
 	
+	$GuardSprite/MainLight.can_disable = true
+	
+	$GuardSprite/MainLight/PurpleLight.energy = 0.0
+	$GuardSprite/MainLight/ShadowLight.energy = 0.0
+	
+	Global.ScreenShake = 2
+	
 func _draw() -> void:
 	if player.light_manager.show_debug_lines:
 		var color = Color.BLUE if is_colliding else Color.ORANGE
