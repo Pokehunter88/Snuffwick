@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://20vpceqnlgu4" path="res://scenes/candle.tscn" id="7_wtsjf"]
 [ext_resource type="PackedScene" uid="uid://p7uquuis5ik1" path="res://scenes/guard_marker.tscn" id="8_h3xc6"]
 [ext_resource type="PackedScene" uid="uid://dd3nhvggbyacx" path="res://scenes/guard.tscn" id="8_rnaij"]
+[ext_resource type="PackedScene" uid="uid://d25qcfphglkmp" path="res://scenes/kill_particle.tscn" id="11_6qxox"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_hss5h"]
 
@@ -369,7 +370,7 @@ color = Color(0.31919998, 0.34272, 0.42, 1)
 [node name="Player" parent="." unique_id=1043669616 instance=ExtResource("1_g7g4h")]
 unique_name_in_owner = true
 z_index = 2
-position = Vector2(-55, 336)
+position = Vector2(457, 327)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=868219299 node_paths=PackedStringArray("player")]
 script = ExtResource("2_j8ivh")
@@ -408,7 +409,7 @@ visible = false
 position = Vector2(-163, 355)
 
 [node name="Candle" parent="." unique_id=1483222600 instance=ExtResource("7_wtsjf")]
-position = Vector2(242, 119)
+position = Vector2(63, 98)
 
 [node name="Guard Marker" parent="." unique_id=546642490 instance=ExtResource("8_h3xc6")]
 position = Vector2(67, 439)
@@ -454,3 +455,6 @@ shadow_enabled = true
 shadow_item_cull_mask = 6
 texture = SubResource("GradientTexture2D_bcvot")
 texture_scale = 4.38
+
+[node name="KillParticle" parent="." unique_id=1312414683 instance=ExtResource("11_6qxox")]
+position = Vector2(280, 393)

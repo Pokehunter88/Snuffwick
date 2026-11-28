@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d25qcfphglkmp"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6qxox"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_d6jv3"]
+offsets = PackedFloat32Array(0, 0.51632047, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="KillParticle" type="CPUParticles2D" unique_id=1312414683]
+z_index = 1
+material = SubResource("CanvasItemMaterial_6qxox")
+emitting = false
+amount = 20
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 3.59
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 35.35
+initial_velocity_max = 161.07
+linear_accel_min = -100.0
+linear_accel_max = -100.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color = Color(0.03687504, 0.017499998, 0.25, 1)
+color_ramp = SubResource("Gradient_d6jv3")

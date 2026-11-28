@@ -23,6 +23,14 @@ extends CharacterBody2D
 @export var shadow_energy: float = 2.0
 @export var shadow_energy_speed: float = 8.0
 
+@export var hit_range: float = 60.0
+
+@export var particle_scene: PackedScene
+
+var is_vulnerable := true
+
+var dead := false
+
 var current_color: Color = default_color
 
 var marker_index: int = 0
@@ -50,7 +58,7 @@ func _ready() -> void:
 	shader.set_shader_parameter("amount", 0.0)
 
 func _physics_process(delta: float) -> void:
-	if !is_instance_valid(player):
+	if !is_instance_valid(player) or dead:
 		_stop_animation()
 		return
 	
@@ -85,7 +93,7 @@ func _physics_process(delta: float) -> void:
 			player.take_damage(1)
 			player.velocity = (player.global_position - global_position).normalized() * 400
 			_change_state(State.RECOVERING)
-			get_tree().create_timer(1.5).timeout.connect(func(): _change_state(State.SUSPICIOUS))
+			get_tree().create_timer(1.5).timeout.connect(func(): if not dead:_change_state(State.SUSPICIOUS))
 			if !is_instance_valid(player):
 				return
 	
@@ -174,12 +182,14 @@ func _change_state(new_state: State):
 			)
 			
 		shadow_energy = 0.0
+		is_vulnerable = false
 	elif new_state == State.RECOVERING:
 		state_sprite.play("none")
 		_stop_animation()
-	
 	if new_state != State.ALERT and new_state != State.RECOVERING:
 		shadow_energy = 2.0
+		if !is_vulnerable:
+			get_tree().create_timer(1).timeout.connect(func(): is_vulnerable = true)
 	
 	state_sprite.modulate = Color(1, 1, 1, 1)
 	state = new_state
@@ -223,11 +233,30 @@ func _look_for_player():
 	else:
 		player_in_sight = false
 	
+	if is_colliding and !player.in_light and is_vulnerable and global_position.distance_to(player.global_position) < hit_range and player.dash_time > 0:
+		die()
+	
 	queue_redraw()
+
+func die():
+	dead = true
+	print("die")
+	
+	state_sprite.play("none")
+	shader.set_shader_parameter("amount", 0.0)
+	
+	sprite.modulate = Color.GRAY
+	
+	var fx = particle_scene.instantiate()
+	fx.global_position = player.global_position
+	get_tree().current_scene.add_child(fx)
+	fx.restart()
+	fx.finished.connect(fx.queue_free)
 	
 func _draw() -> void:
 	if player.light_manager.show_debug_lines:
 		var color = Color.BLUE if is_colliding else Color.ORANGE
+		color = Color.PURPLE if player.in_light and player.light_manager.in_alert_light else color
 		
 		draw_line(to_local(ray_start), to_local(ray_end), color, 2.0)
 		if is_colliding:

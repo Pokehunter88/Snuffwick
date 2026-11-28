@@ -58,6 +58,8 @@ func _process(_delta: float) -> void:
 		get_tree().quit()
 	if Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
+	
+	Global.Health = "Health: " + str(health)
 
 func _physics_process(delta: float) -> void:
 	var move_dir = Vector2(Input.get_axis("move_left", "move_right"),
@@ -192,6 +194,7 @@ func _on_player_sprite_animation_looped() -> void:
 		_turn_animation(true)
 
 func _on_light_manager_player_in_light() -> void:
+	#return
 	if dash_time <= 0 and !in_light:
 		in_light = true
 		#$PlayerSprite.self_modulate = Color(1, 0, 0)
