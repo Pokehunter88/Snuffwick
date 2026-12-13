@@ -11,11 +11,35 @@ polygon = PackedVector2Array(-8, -8, -3, -8, -3, 8, -8, 8)
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_pwiyb"]
 polygon = PackedVector2Array(-8, -8, -3, -8, -3, 2, 8, 2, 8, 8, -8, 8)
 
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_s7jpr"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_pwiyb"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+agent_radius = 0.0
+
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_m62ks"]
 polygon = PackedVector2Array(8, -2, -8, -2, -8, -8, 8, -8)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_vi82d"]
 polygon = PackedVector2Array(-8, 2, 8, 2, 8, 8, -8, 8)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_vi82d"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+agent_radius = 0.0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ywa1m"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)])
+agent_radius = 0.0
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_noc5v"]
 polygon = PackedVector2Array(2, 8, 2, -3, -8, -3, -8, -8, 2, -8, 8, -8, 8, 8)
@@ -185,6 +209,7 @@ texture = ExtResource("1_s7jpr")
 0:5/0/terrains_peering_bit/top_left_corner = 1
 0:5/0/terrains_peering_bit/top_side = 1
 0:5/0/terrains_peering_bit/top_right_corner = 1
+0:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_s7jpr")
 1:5/0 = 0
 1:5/0/terrain_set = 0
 1:5/0/terrain = 1
@@ -197,6 +222,7 @@ texture = ExtResource("1_s7jpr")
 1:5/0/terrains_peering_bit/top_left_corner = 1
 1:5/0/terrains_peering_bit/top_side = 1
 1:5/0/terrains_peering_bit/top_right_corner = 1
+1:5/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_vi82d")
 0:6/0 = 0
 0:6/0/terrain_set = 0
 0:6/0/terrain = 1
@@ -209,6 +235,7 @@ texture = ExtResource("1_s7jpr")
 0:6/0/terrains_peering_bit/top_left_corner = 1
 0:6/0/terrains_peering_bit/top_side = 1
 0:6/0/terrains_peering_bit/top_right_corner = 1
+0:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_pwiyb")
 1:6/0 = 0
 1:6/0/terrain_set = 0
 1:6/0/terrain = 1
@@ -221,6 +248,7 @@ texture = ExtResource("1_s7jpr")
 1:6/0/terrains_peering_bit/top_left_corner = 1
 1:6/0/terrains_peering_bit/top_side = 1
 1:6/0/terrains_peering_bit/top_right_corner = 1
+1:6/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_ywa1m")
 3:1/0 = 0
 3:1/0/terrain_set = 0
 3:1/0/terrain = 0
@@ -276,4 +304,5 @@ terrain_set_0/terrain_1/name = "Floor"
 terrain_set_0/terrain_1/color = Color(0.5, 0.4375, 0.25, 1)
 terrain_set_0/terrain_2/name = "Wall"
 terrain_set_0/terrain_2/color = Color(0.5, 0.27916667, 0.25, 1)
+navigation_layer_0/layers = 1
 sources/0 = SubResource("TileSetAtlasSource_pwiyb")

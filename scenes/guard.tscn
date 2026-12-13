@@ -491,6 +491,7 @@ fill_to = Vector2(0.8000001, 0.20000002)
 radius = 26.08
 
 [node name="Guard" type="CharacterBody2D" unique_id=1340063206]
+y_sort_enabled = true
 collision_layer = 4
 script = ExtResource("2_k0dx2")
 alert_color = Color(1, 0.59000003, 0.59000003, 1)
@@ -510,6 +511,7 @@ disabled = true
 
 [node name="GuardSprite" type="AnimatedSprite2D" parent="." unique_id=407738538]
 light_mask = 2
+y_sort_enabled = true
 material = SubResource("ShaderMaterial_c4sgu")
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_bcvot")

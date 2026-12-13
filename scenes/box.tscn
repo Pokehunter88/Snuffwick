@@ -19,7 +19,7 @@ texture = ExtResource("1_3inec")
 show_behind_parent = true
 occluder = SubResource("OccluderPolygon2D_bcvot")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1476180840]
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1476180840 groups=["navigation"]]
 show_behind_parent = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=688237078]
