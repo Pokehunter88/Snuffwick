@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var state_sprite: AnimatedSprite2D = $GuardSprite/StateSprite
 @onready var player: CharacterBody2D = %Player
 @onready var shader := $GuardSprite.material as ShaderMaterial
+@onready var lantern_shader := $GuardSprite/StickLantern.material as ShaderMaterial
 
 @onready var default_color: Color = $GuardSprite/MainLight.color
 
@@ -56,6 +57,7 @@ var can_alert_move := false
 func _ready() -> void:
 	state_sprite.play("none")
 	shader.set_shader_parameter("amount", 0.0)
+	lantern_shader.set_shader_parameter("off", false)
 
 func _physics_process(delta: float) -> void:
 	if !is_instance_valid(player) or dead:
@@ -268,3 +270,6 @@ func _draw() -> void:
 		draw_line(to_local(ray_start), to_local(ray_end), color, 2.0)
 		if is_colliding:
 			draw_circle(to_local(ray_end), 4.0, Color.GREEN if player_in_sight else Color.YELLOW)
+
+func _on_main_light_disabled() -> void:
+	lantern_shader.set_shader_parameter("off", true)

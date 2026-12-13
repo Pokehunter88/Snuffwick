@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c10jfkyblblf5" path="res://scenes/main_light.tscn" id="4_gn8tx"]
 [ext_resource type="Texture2D" uid="uid://qgrel2rlks23" path="res://textures/stick_lantern.png" id="5_gn8tx"]
 [ext_resource type="Texture2D" uid="uid://5xh8wnb5d27u" path="res://textures/symbols.png" id="6_5dfqo"]
+[ext_resource type="Shader" uid="uid://d1skyn8xsdl3s" path="res://shaders/lantern.gdshader" id="6_rmy4q"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bcvot"]
 radius = 8.0
@@ -209,6 +210,12 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vd6r2"]
+shader = ExtResource("6_rmy4q")
+shader_parameter/mix_color = Color(0.08235294, 0.07450981, 0.16078432, 1)
+shader_parameter/amount = 0.8850000420375
+shader_parameter/off = false
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_gn8tx"]
 atlas = ExtResource("5_gn8tx")
 region = Rect2(38, 0, 38, 48)
@@ -400,7 +407,7 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_rnaij"]
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_sstcd"]
 cull_mode = 1
 polygon = PackedVector2Array(-5, -11, 5, -11, 5, 11, -5, 11)
 
@@ -473,6 +480,7 @@ script = ExtResource("3_gn8tx")
 simplification_epsilon = 0.0
 
 [node name="StickLantern" type="AnimatedSprite2D" parent="GuardSprite" unique_id=912987912]
+material = SubResource("ShaderMaterial_vd6r2")
 sprite_frames = SubResource("SpriteFrames_hss5h")
 animation = &"down_walk"
 frame = 2
@@ -480,8 +488,8 @@ frame_progress = 0.75075006
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="GuardSprite" unique_id=186154809]
 show_behind_parent = true
-occluder = SubResource("OccluderPolygon2D_rnaij")
-occluder_light_mask = 2
+occluder = SubResource("OccluderPolygon2D_sstcd")
+occluder_light_mask = 10
 
 [node name="MainLight" parent="GuardSprite" unique_id=132259717 instance=ExtResource("4_gn8tx")]
 position = Vector2(7, 20)
@@ -517,3 +525,4 @@ animation = &"none"
 
 [connection signal="animation_changed" from="GuardSprite" to="GuardSprite" method="_on_animation_changed"]
 [connection signal="frame_changed" from="GuardSprite" to="GuardSprite" method="_on_frame_changed"]
+[connection signal="disabled" from="GuardSprite/MainLight" to="." method="_on_main_light_disabled"]

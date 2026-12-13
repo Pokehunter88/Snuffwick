@@ -250,6 +250,9 @@ interpolation_mode = 2
 offsets = PackedFloat32Array(0, 0.26409495, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0.97255844, 0.9699017, 0.9691669, 0.9691669, 0.11, 0.023833336, 0, 0)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_bcvot"]
+polygon = PackedVector2Array(-4, -20, 4, -20, 12, -10, 12, -4, 8, -2, 8, 0, 12, 4, 10, 20, 2, 20, 2, 14, -2, 14, -2, 20, -10, 20, -12, 4, -8, 0, -8, -2, -12, -4, -12, -10)
+
 [node name="Player" type="CharacterBody2D" unique_id=1043669616 node_paths=PackedStringArray("light_manager")]
 collision_layer = 2
 script = ExtResource("1_g2els")
@@ -259,6 +262,7 @@ light_manager = NodePath("LightManager")
 shape = SubResource("CapsuleShape2D_bcvot")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=2101245179]
+light_mask = 2
 material = SubResource("ShaderMaterial_bcvot")
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_g2els")
@@ -280,6 +284,13 @@ scale_amount_max = 2.0
 color = Color(0, 0, 0, 1)
 color_ramp = SubResource("Gradient_bcvot")
 
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1612706624]
+show_behind_parent = true
+occluder = SubResource("OccluderPolygon2D_bcvot")
+occluder_light_mask = 9
+
+[connection signal="animation_changed" from="PlayerSprite" to="." method="_on_player_sprite_animation_changed"]
 [connection signal="animation_looped" from="PlayerSprite" to="." method="_on_player_sprite_animation_looped"]
+[connection signal="frame_changed" from="PlayerSprite" to="." method="_on_player_sprite_frame_changed"]
 [connection signal="player_in_dark" from="LightManager" to="." method="_on_light_manager_player_in_dark"]
 [connection signal="player_in_light" from="LightManager" to="." method="_on_light_manager_player_in_light"]

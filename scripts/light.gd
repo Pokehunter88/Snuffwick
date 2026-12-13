@@ -1,5 +1,6 @@
 extends PointLight2D
 class_name Light
+signal disabled
 
 @export var radius: float = 120.0
 @export var alert_radius: float = 80.0
@@ -22,3 +23,5 @@ func disable():
 		if is_object:
 			if get_parent().hframes > 1:
 				get_parent().frame = 1
+		
+		disabled.emit()

@@ -25,6 +25,8 @@ class_name Player
 
 @onready var speed: float = in_dark_speed
 
+@export var simplification_epsilon: float = 0.0
+
 var dash_time: float = 0.0
 var stagger_time: float = 0.0
 
@@ -37,6 +39,40 @@ var old_move_dir := Vector2.ZERO
 
 var iframe_time = 0.0
 
+func _ready() -> void:
+	player_sprite.play("down_idle")
+	shader.set_shader_parameter("light_amount", 0.3)
+	shader.set_shader_parameter("alpha_amount", 1.0)
+	shader.set_shader_parameter("squint", false)
+	generate_occluder()
+	
+func generate_occluder() -> void:
+	if not player_sprite.sprite_frames.get_frame_texture(player_sprite.animation, player_sprite.frame):
+		return
+
+	var image: Image = player_sprite.sprite_frames.get_frame_texture(player_sprite.animation, player_sprite.frame).get_image()
+	var bitmap := BitMap.new()
+	bitmap.create_from_image_alpha(image)
+
+	var rect := Rect2(Vector2.ZERO, bitmap.get_size())
+	var polygons: Array[PackedVector2Array] = bitmap.opaque_to_polygons(rect, simplification_epsilon)
+
+	for poly in polygons:
+		if player_sprite.centered:
+			var offset_poly := PackedVector2Array()
+			var half_size := Vector2(bitmap.get_size()) / 2.0
+			for point in poly:
+				offset_poly.append((point - half_size) * 2)
+			poly = offset_poly
+
+		var occluder_poly := OccluderPolygon2D.new()
+		occluder_poly.polygon = poly
+		#occluder_poly.cull_mode = OccluderPolygon2D.CULL_COUNTER_CLOCKWISE
+		
+
+		var occluder_node := $LightOccluder2D
+		occluder_node.occluder = occluder_poly
+
 func take_damage(amount: int):
 	if iframe_time > 0:
 		return
@@ -46,12 +82,6 @@ func take_damage(amount: int):
 	if health <= 0:
 		queue_free()
 		get_tree().create_timer(1).timeout.connect(get_tree().reload_current_scene)
-
-func _ready() -> void:
-	player_sprite.play("down_idle")
-	shader.set_shader_parameter("light_amount", 0.3)
-	shader.set_shader_parameter("alpha_amount", 1.0)
-	shader.set_shader_parameter("squint", false)
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("quit"):
@@ -211,3 +241,9 @@ func _on_light_manager_player_in_dark() -> void:
 		shader.set_shader_parameter("squint", false)
 		player_sprite.speed_scale = 1.0
 		speed = in_dark_speed
+
+func _on_player_sprite_frame_changed() -> void:
+	generate_occluder()
+
+func _on_player_sprite_animation_changed() -> void:
+	_on_player_sprite_frame_changed()
