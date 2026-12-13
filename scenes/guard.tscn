@@ -12,8 +12,8 @@
 [ext_resource type="Script" uid="uid://b6nr07hpxr131" path="res://scripts/stick_lantern.gd" id="7_vd6r2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bcvot"]
-radius = 8.0
-height = 21.0
+radius = 5.9999995
+height = 14.999999
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_c4sgu"]
 shader = ExtResource("2_ywdc2")
@@ -52,6 +52,10 @@ region = Rect2(266, 0, 38, 22)
 atlas = ExtResource("1_ci2qi")
 region = Rect2(304, 0, 38, 22)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qs8vo"]
+atlas = ExtResource("1_ci2qi")
+region = Rect2(1102, 0, 38, 22)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_uylac"]
 atlas = ExtResource("1_ci2qi")
 region = Rect2(912, 0, 38, 22)
@@ -67,6 +71,10 @@ region = Rect2(988, 0, 38, 22)
 [sub_resource type="AtlasTexture" id="AtlasTexture_47c6n"]
 atlas = ExtResource("1_ci2qi")
 region = Rect2(1026, 0, 38, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eb1uj"]
+atlas = ExtResource("1_ci2qi")
+region = Rect2(1064, 0, 38, 22)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qah8q"]
 atlas = ExtResource("1_ci2qi")
@@ -149,6 +157,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_qs8vo")
+}],
+"loop": 1,
+"name": &"left_dead",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_uylac")
 }, {
 "duration": 1.0,
@@ -162,6 +178,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"left_walk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eb1uj")
+}],
+"loop": 1,
+"name": &"right_dead",
 "speed": 10.0
 }, {
 "frames": [{
@@ -477,6 +501,13 @@ position = Vector2(0, 1)
 scale = Vector2(2, 2)
 shape = SubResource("CapsuleShape2D_bcvot")
 
+[node name="DeadShape" type="CollisionShape2D" parent="." unique_id=1543574852]
+position = Vector2(0, 10)
+rotation = 1.5707964
+scale = Vector2(2, 2)
+shape = SubResource("CapsuleShape2D_bcvot")
+disabled = true
+
 [node name="GuardSprite" type="AnimatedSprite2D" parent="." unique_id=407738538]
 light_mask = 2
 material = SubResource("ShaderMaterial_c4sgu")
@@ -511,7 +542,7 @@ script = ExtResource("7_vd6r2")
 [node name="Sprite" type="AnimatedSprite2D" parent="GuardSprite/StickLantern" unique_id=912987912]
 material = SubResource("ShaderMaterial_vd6r2")
 sprite_frames = SubResource("SpriteFrames_hss5h")
-animation = &"up_walk"
+animation = &"down_walk"
 
 [node name="MainLight" parent="GuardSprite/StickLantern/Sprite" unique_id=132259717 instance=ExtResource("4_gn8tx")]
 position = Vector2(7, 20)

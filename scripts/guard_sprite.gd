@@ -73,7 +73,7 @@ func _process(delta: float) -> void:
 func _on_frame_changed() -> void:
 	generate_occluder()
 	
-	if animation != lantern.animation:
+	if animation != lantern.animation and not animation.contains("dead"):
 		lantern.play(animation)
 	lantern.set_frame_and_progress(frame, 0)
 	

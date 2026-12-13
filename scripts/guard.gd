@@ -280,6 +280,14 @@ func die():
 	shadow_light.energy = 0.0
 	
 	Global.ScreenShake = 2
+	
+	if player.dash_direction.x < 0:
+		sprite.play("left_dead")
+	else:
+		sprite.play("right_dead")
+	
+	$CollisionShape2D.disabled = true
+	$DeadShape.disabled = false
 
 func _draw() -> void:
 	if player.light_manager.show_debug_lines and not dead:
