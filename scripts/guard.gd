@@ -1,13 +1,19 @@
 extends CharacterBody2D
 
 @onready var sprite: AnimatedSprite2D = $GuardSprite
-@onready var lantern_sprite: AnimatedSprite2D = $GuardSprite/StickLantern
 @onready var state_sprite: AnimatedSprite2D = $GuardSprite/StateSprite
 @onready var player: CharacterBody2D = %Player
 @onready var shader := $GuardSprite.material as ShaderMaterial
-@onready var lantern_shader := $GuardSprite/StickLantern.material as ShaderMaterial
 
-@onready var default_color: Color = $GuardSprite/MainLight.color
+@onready var lantern_shader := $GuardSprite/StickLantern/Sprite.material as ShaderMaterial
+@onready var lantern_sprite: AnimatedSprite2D = $GuardSprite/StickLantern/Sprite
+@onready var lantern_body: RigidBody2D = $GuardSprite/StickLantern
+
+@onready var main_light = $GuardSprite/StickLantern/Sprite/MainLight
+@onready var purple_light = $GuardSprite/StickLantern/Sprite/MainLight/PurpleLight
+@onready var shadow_light = $GuardSprite/StickLantern/Sprite/MainLight/ShadowLight
+
+@onready var default_color: Color = $GuardSprite/StickLantern/Sprite/MainLight.color
 
 @export var markers: Array[Marker2D] = []
 
@@ -19,6 +25,8 @@ extends CharacterBody2D
 
 @export var suspicious_length: float = 1.0
 @export var suspicious_linger_length: float = 3.0
+
+@export var lose_interest_length: float = 5.0
 
 @export var alert_color: Color = Color.RED
 @export var shadow_energy: float = 2.0
@@ -49,6 +57,8 @@ var suspicious_state: SuspiciousState = SuspiciousState.WAITING
 var player_in_sight := false
 var suspicious_time = 0.0
 var suspicious_linger_time = 0.0
+
+var alert_time = 0.0
 
 var last_seen_player := Vector2.ZERO
 
@@ -91,6 +101,11 @@ func _physics_process(delta: float) -> void:
 	elif state == State.ALERT and can_alert_move:
 		if global_position.distance_to(player.global_position) > 20:
 			move_dir = player.global_position - global_position
+			
+			alert_time += delta
+			if alert_time > lose_interest_length:
+				_change_state(State.RECOVERING)
+				get_tree().create_timer(1.5).timeout.connect(func(): if not dead:_change_state(State.PATROL))
 		else:
 			player.take_damage(1)
 			player.velocity = (player.global_position - global_position).normalized() * 400
@@ -112,8 +127,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_turn_animation()
 	
-	$GuardSprite/MainLight/PurpleLight.energy = lerp($GuardSprite/MainLight/PurpleLight.energy, shadow_energy, delta * shadow_energy_speed)
-	$GuardSprite/MainLight/ShadowLight.energy = $GuardSprite/MainLight/PurpleLight.energy
+	purple_light.energy = lerp(purple_light.energy, shadow_energy, delta * shadow_energy_speed)
+	shadow_light.energy = purple_light.energy
 	
 	var old_player_in_sight = player_in_sight
 	_look_for_player()
@@ -185,6 +200,7 @@ func _change_state(new_state: State):
 			
 		shadow_energy = 0.0
 		is_vulnerable = false
+		alert_time = 0.0
 	elif new_state == State.RECOVERING:
 		state_sprite.play("none")
 		_stop_animation()
@@ -255,15 +271,18 @@ func die():
 	fx.restart()
 	fx.finished.connect(fx.queue_free)
 	
-	$GuardSprite/MainLight.can_disable = true
+	lantern_body.reparent(get_tree().current_scene)
+	lantern_body.detach(player)
 	
-	$GuardSprite/MainLight/PurpleLight.energy = 0.0
-	$GuardSprite/MainLight/ShadowLight.energy = 0.0
+	main_light.can_disable = true
+	
+	purple_light.energy = 0.0
+	shadow_light.energy = 0.0
 	
 	Global.ScreenShake = 2
-	
+
 func _draw() -> void:
-	if player.light_manager.show_debug_lines:
+	if player.light_manager.show_debug_lines and not dead:
 		var color = Color.BLUE if is_colliding else Color.ORANGE
 		color = Color.PURPLE if player.in_light and player.light_manager.in_alert_light else color
 		

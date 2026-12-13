@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://qgrel2rlks23" path="res://textures/stick_lantern.png" id="5_gn8tx"]
 [ext_resource type="Texture2D" uid="uid://5xh8wnb5d27u" path="res://textures/symbols.png" id="6_5dfqo"]
 [ext_resource type="Shader" uid="uid://d1skyn8xsdl3s" path="res://shaders/lantern.gdshader" id="6_rmy4q"]
+[ext_resource type="Script" uid="uid://b6nr07hpxr131" path="res://scripts/stick_lantern.gd" id="7_vd6r2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bcvot"]
 radius = 8.0
@@ -210,6 +211,51 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_sstcd"]
+cull_mode = 1
+polygon = PackedVector2Array(-5, -11, 5, -11, 5, 11, -5, 11)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qs8vo"]
+light_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qulc2"]
+atlas = ExtResource("6_5dfqo")
+region = Rect2(9, 0, 9, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ima0r"]
+atlas = ExtResource("6_5dfqo")
+region = Rect2(0, 0, 9, 13)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d6jv3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qulc2")
+}],
+"loop": 1,
+"name": &"alert",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"none",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ima0r")
+}],
+"loop": 1,
+"name": &"suspicious",
+"speed": 5.0
+}]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vd6r2"]
+friction = 0.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vd6r2"]
 shader = ExtResource("6_rmy4q")
 shader_parameter/mix_color = Color(0.08235294, 0.07450981, 0.16078432, 1)
@@ -407,10 +453,6 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_sstcd"]
-cull_mode = 1
-polygon = PackedVector2Array(-5, -11, 5, -11, 5, 11, -5, 11)
-
 [sub_resource type="Gradient" id="Gradient_rmy4q"]
 interpolation_mode = 2
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -421,43 +463,8 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8000001, 0.20000002)
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qs8vo"]
-light_mode = 1
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qulc2"]
-atlas = ExtResource("6_5dfqo")
-region = Rect2(9, 0, 9, 13)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ima0r"]
-atlas = ExtResource("6_5dfqo")
-region = Rect2(0, 0, 9, 13)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_d6jv3"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qulc2")
-}],
-"loop": 1,
-"name": &"alert",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": null
-}],
-"loop": 1,
-"name": &"none",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ima0r")
-}],
-"loop": 1,
-"name": &"suspicious",
-"speed": 5.0
-}]
+[sub_resource type="CircleShape2D" id="CircleShape2D_hss5h"]
+radius = 26.08
 
 [node name="Guard" type="CharacterBody2D" unique_id=1340063206]
 collision_layer = 4
@@ -479,26 +486,41 @@ animation = &"right_walk"
 script = ExtResource("3_gn8tx")
 simplification_epsilon = 0.0
 
-[node name="StickLantern" type="AnimatedSprite2D" parent="GuardSprite" unique_id=912987912]
-material = SubResource("ShaderMaterial_vd6r2")
-sprite_frames = SubResource("SpriteFrames_hss5h")
-animation = &"down_walk"
-frame = 2
-frame_progress = 0.75075006
-
 [node name="LightOccluder2D" type="LightOccluder2D" parent="GuardSprite" unique_id=186154809]
 show_behind_parent = true
 occluder = SubResource("OccluderPolygon2D_sstcd")
 occluder_light_mask = 10
 
-[node name="MainLight" parent="GuardSprite" unique_id=132259717 instance=ExtResource("4_gn8tx")]
+[node name="StateSprite" type="AnimatedSprite2D" parent="GuardSprite" unique_id=668910855]
+z_index = 2
+material = SubResource("CanvasItemMaterial_qs8vo")
+position = Vector2(0, -18.5)
+sprite_frames = SubResource("SpriteFrames_d6jv3")
+animation = &"none"
+
+[node name="StickLantern" type="RigidBody2D" parent="GuardSprite" unique_id=732414607]
+show_behind_parent = true
+collision_layer = 8
+physics_material_override = SubResource("PhysicsMaterial_vd6r2")
+gravity_scale = 0.0
+lock_rotation = true
+freeze = true
+linear_damp = 10.0
+script = ExtResource("7_vd6r2")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="GuardSprite/StickLantern" unique_id=912987912]
+material = SubResource("ShaderMaterial_vd6r2")
+sprite_frames = SubResource("SpriteFrames_hss5h")
+animation = &"up_walk"
+
+[node name="MainLight" parent="GuardSprite/StickLantern/Sprite" unique_id=132259717 instance=ExtResource("4_gn8tx")]
 position = Vector2(7, 20)
 scale = Vector2(0.5, 0.5)
 color = Color(1, 0.748, 0.45999998, 1)
 is_object = false
 can_disable = false
 
-[node name="PurpleLight" type="PointLight2D" parent="GuardSprite/MainLight" unique_id=1548750357]
+[node name="PurpleLight" type="PointLight2D" parent="GuardSprite/StickLantern/Sprite/MainLight" unique_id=1548750357]
 color = Color(0.43137255, 0.52156866, 0.26666668, 1)
 energy = 2.0
 blend_mode = 1
@@ -506,7 +528,7 @@ range_item_cull_mask = 4
 texture = SubResource("GradientTexture2D_ywdc2")
 texture_scale = 4.0
 
-[node name="ShadowLight" type="PointLight2D" parent="GuardSprite/MainLight" unique_id=2135047354]
+[node name="ShadowLight" type="PointLight2D" parent="GuardSprite/StickLantern/Sprite/MainLight" unique_id=2135047354]
 color = Color(0.43137255, 0.52156866, 0.26666668, 1)
 energy = 2.0
 range_item_cull_mask = 4
@@ -516,13 +538,9 @@ shadow_item_cull_mask = 6
 texture = SubResource("GradientTexture2D_ywdc2")
 texture_scale = 4.0
 
-[node name="StateSprite" type="AnimatedSprite2D" parent="GuardSprite" unique_id=668910855]
-z_index = 2
-material = SubResource("CanvasItemMaterial_qs8vo")
-position = Vector2(0, -18.5)
-sprite_frames = SubResource("SpriteFrames_d6jv3")
-animation = &"none"
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GuardSprite/StickLantern" unique_id=782775368]
+shape = SubResource("CircleShape2D_hss5h")
 
 [connection signal="animation_changed" from="GuardSprite" to="GuardSprite" method="_on_animation_changed"]
 [connection signal="frame_changed" from="GuardSprite" to="GuardSprite" method="_on_frame_changed"]
-[connection signal="disabled" from="GuardSprite/MainLight" to="." method="_on_main_light_disabled"]
+[connection signal="disabled" from="GuardSprite/StickLantern/Sprite/MainLight" to="." method="_on_main_light_disabled"]

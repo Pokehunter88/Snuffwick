@@ -1,5 +1,8 @@
 extends AnimatedSprite2D
 
+@onready var main_light = $StickLantern/Sprite/MainLight
+@onready var lantern = $StickLantern/Sprite
+
 @export var simplification_epsilon: float = 2.0
 @export var light_speed: float = 50.0
 
@@ -21,7 +24,7 @@ const FRAME_OFFSETS := {
 func _ready() -> void:
 	generate_occluder()
 	_on_frame_changed()
-	$MainLight.position = FRAME_OFFSETS[animation]
+	main_light.position = FRAME_OFFSETS[animation]
 
 func generate_occluder() -> void:
 	if not sprite_frames.get_frame_texture(animation, frame):
@@ -44,9 +47,8 @@ func generate_occluder() -> void:
 
 		var occluder_poly := OccluderPolygon2D.new()
 		occluder_poly.polygon = poly
-		occluder_poly.cull_mode = OccluderPolygon2D.CULL_COUNTER_CLOCKWISE
+		#occluder_poly.cull_mode = OccluderPolygon2D.CULL_COUNTER_CLOCKWISE
 		
-
 		var occluder_node := $LightOccluder2D
 		occluder_node.occluder = occluder_poly
 
@@ -66,17 +68,17 @@ func _process(delta: float) -> void:
 			start_animation == "down_walk" and animation == "up_walk"):
 			target.x -= sin(time * PI) * 13.0
 		
-		$MainLight.position = target
+		main_light.position = target
 
 func _on_frame_changed() -> void:
 	generate_occluder()
 	
-	if animation != $StickLantern.animation:
-		$StickLantern.play(animation)
-	$StickLantern.set_frame_and_progress(frame, 0)
+	if animation != lantern.animation:
+		lantern.play(animation)
+	lantern.set_frame_and_progress(frame, 0)
 	
 	if FRAME_OFFSETS.has(animation) and animation != old_animation:
-		start_position = $MainLight.position
+		start_position = main_light.position
 		end_position = FRAME_OFFSETS[animation]
 		time = 1.0
 		start_animation = old_animation

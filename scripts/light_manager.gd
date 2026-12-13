@@ -18,6 +18,8 @@ var in_light := false
 var in_alert_light := false
 var lights: Array[Light] = []
 
+var collision_mask: int = (1 << 0) | (1 << 1) | (1 << 2)
+
 func _process(_delta: float) -> void:
 	var currently_in_light := false
 	
@@ -44,6 +46,7 @@ func _process(_delta: float) -> void:
 		
 		var query = PhysicsRayQueryParameters2D.create(origin, end)
 		query.hit_from_inside = true
+		query.collision_mask = collision_mask
 		
 		var result = space_state.intersect_ray(query)
 		if result:
