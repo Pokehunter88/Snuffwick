@@ -8,16 +8,11 @@
 [ext_resource type="TileSet" uid="uid://dapoqr7johe5s" path="res://tilesets/castle_tileset.tres" id="6_wtsjf"]
 [ext_resource type="PackedScene" uid="uid://p7uquuis5ik1" path="res://scenes/guard_marker.tscn" id="8_h3xc6"]
 [ext_resource type="PackedScene" uid="uid://dd3nhvggbyacx" path="res://scenes/guard.tscn" id="8_rnaij"]
-[ext_resource type="Script" uid="uid://q1y1vnjfv80i" path="res://scripts/nav_test.gd" id="9_h3xc6"]
-[ext_resource type="Texture2D" uid="uid://bysivpdfcrhme" path="res://textures/lantern.png" id="10_s36qc"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_hss5h"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_rnaij"]
 polygon = PackedVector2Array(181, 246, 181, 198, 176, 192, 181, 198, 261, 198, 261, 42, 181, 42, 176, 48, 181, 42, 181, 10, -21, 10, -21, 42, -16, 48, -21, 42, -101, 42, -101, 198, -21, 198, -16, 192, -21, 198, -21, 246)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_6qxox"]
-radius = 14.0
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_s36qc"]
 vertices = PackedVector2Array(-4, 320, 200, 310, 268, 310, 308, 344, -14, 462, -14, 366, 115, 301, 47, 301, 226, 185, 226, 242, 200, 242, 130, 227, 130, 159, 376, 344, 494, 366, 334, 366, 376, 276, 308, 276, 294, 253, 294, 185, 334, 178, 494, 178, 47, 233, -4, 252, 24, 217, 115, 233, 62, 227, 268, 253, 334, 462, -72, 320, -174, 366, -174, 178, -72, 252, -44, 178, -44, 217, 24, 149, -14, 149, -14, 114, 334, 114, 62, 159)
@@ -363,7 +358,6 @@ tile_set = ExtResource("6_wtsjf")
 metadata/_edit_lock_ = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=425299806]
-visible = false
 scale = Vector2(576.80524, 314.8416)
 color = Color(0.31919998, 0.34272, 0.42, 1)
 
@@ -422,38 +416,12 @@ y_sort_enabled = true
 
 [node name="Player" parent="Y Sort" unique_id=1043669616 instance=ExtResource("1_g7g4h")]
 unique_name_in_owner = true
-position = Vector2(167, 341)
+position = Vector2(-60, 336)
 
 [node name="Guard" parent="Y Sort" unique_id=1340063206 node_paths=PackedStringArray("markers") instance=ExtResource("8_rnaij")]
-visible = false
-position = Vector2(453, 17)
+position = Vector2(83, 396)
 markers = [NodePath("../../Markers/Guard Marker4"), NodePath("../../Markers/Guard Marker"), NodePath("../../Markers/Guard Marker5"), NodePath("../../Markers/Guard Marker2"), NodePath("../../Markers/Guard Marker3")]
-chase_speed = 0.0
-speed = 0.0
-
-[node name="NavTest" type="CharacterBody2D" parent="." unique_id=974678856]
-position = Vector2(88, 427)
-collision_layer = 0
-script = ExtResource("9_h3xc6")
-speed = 50.0
-
-[node name="Sprite2D" type="Sprite2D" parent="NavTest" unique_id=702531758]
-scale = Vector2(2, 2)
-texture = ExtResource("10_s36qc")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NavTest" unique_id=2067299426]
-shape = SubResource("CircleShape2D_6qxox")
-
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="NavTest" unique_id=1046589428]
-path_desired_distance = 5.0
-radius = 35.25
-debug_enabled = true
-
-[node name="Timer" type="Timer" parent="NavTest" unique_id=1404705983]
-wait_time = 0.1
-autostart = true
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=104942700]
+visible = false
 navigation_polygon = SubResource("NavigationPolygon_s36qc")
-
-[connection signal="timeout" from="NavTest/Timer" to="NavTest" method="_on_timer_timeout"]

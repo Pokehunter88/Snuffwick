@@ -15,6 +15,8 @@ extends CharacterBody2D
 
 @onready var default_color: Color = $GuardSprite/StickLantern/Sprite/MainLight.color
 
+@onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
+
 @export var markers: Array[Marker2D] = []
 
 @export var chase_speed: float = 80.0
@@ -64,6 +66,8 @@ var last_seen_player := Vector2.ZERO
 
 var can_alert_move := false
 
+var target := global_position
+
 func _ready() -> void:
 	state_sprite.play("none")
 	shader.set_shader_parameter("amount", 0.0)
@@ -74,11 +78,11 @@ func _physics_process(delta: float) -> void:
 		_stop_animation()
 		return
 	
-	var move_dir = Vector2.ZERO
+	target = global_position
 	
 	if state == State.PATROL:
 		if markers.size() != 0:
-			move_dir = markers[marker_index].global_position - global_position
+			target = markers[marker_index].global_position
 		
 			if global_position.distance_to(markers[marker_index].global_position) < marker_change_distance:
 				marker_index += 1
@@ -91,8 +95,8 @@ func _physics_process(delta: float) -> void:
 				_start_animation()
 		else:
 			if suspicious_state == SuspiciousState.MOVING:
-				move_dir = last_seen_player - global_position
-				if global_position.distance_to(last_seen_player) < 5:
+				target = last_seen_player
+				if global_position.distance_to(last_seen_player) < 10:
 					suspicious_state = SuspiciousState.LOOKING
 					suspicious_linger_time = suspicious_linger_length
 					_stop_animation()
@@ -100,9 +104,10 @@ func _physics_process(delta: float) -> void:
 				_change_state(State.SUSPICIOUS)
 	elif state == State.ALERT and can_alert_move:
 		if global_position.distance_to(player.global_position) > 20:
-			move_dir = player.global_position - global_position
+			target = player.global_position
 			
-			alert_time += delta
+			if not player_in_sight:
+				alert_time += delta
 			if alert_time > lose_interest_length:
 				_change_state(State.RECOVERING)
 				get_tree().create_timer(1.5).timeout.connect(func(): if not dead:_change_state(State.PATROL))
@@ -117,6 +122,9 @@ func _physics_process(delta: float) -> void:
 	# For controlling guard
 	#move_dir = Vector2(Input.get_axis("move_left", "move_right"),
 	#Input.get_axis("move_up", "move_down")) 
+	
+	var next_path_pos: Vector2 = nav_agent.get_next_path_position()
+	var move_dir: Vector2 = Vector2.ZERO if nav_agent.is_navigation_finished() else global_position.direction_to(next_path_pos)
 	
 	if move_dir != Vector2.ZERO:
 		velocity = (speed if state != State.ALERT else chase_speed) * move_dir.normalized()
@@ -177,7 +185,8 @@ func _change_state(new_state: State):
 		_start_animation()
 	elif new_state == State.SUSPICIOUS:
 		state_sprite.play("suspicious")
-		suspicious_time = 1
+		if state != State.SUSPICIOUS:
+			suspicious_time = 1
 		suspicious_state = SuspiciousState.WAITING
 		
 		last_seen_player = player.global_position
@@ -300,3 +309,7 @@ func _draw() -> void:
 
 func _on_main_light_disabled() -> void:
 	lantern_shader.set_shader_parameter("off", true)
+
+func _on_timer_timeout() -> void:
+	if target:
+		nav_agent.target_position = target

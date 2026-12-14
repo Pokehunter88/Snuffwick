@@ -574,6 +574,15 @@ texture_scale = 4.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GuardSprite/StickLantern" unique_id=782775368]
 shape = SubResource("CircleShape2D_hss5h")
 
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1020059934]
+path_desired_distance = 5.0
+radius = 35.25
+
+[node name="Timer" type="Timer" parent="." unique_id=685822063]
+wait_time = 0.1
+autostart = true
+
 [connection signal="animation_changed" from="GuardSprite" to="GuardSprite" method="_on_animation_changed"]
 [connection signal="frame_changed" from="GuardSprite" to="GuardSprite" method="_on_frame_changed"]
 [connection signal="disabled" from="GuardSprite/StickLantern/Sprite/MainLight" to="." method="_on_main_light_disabled"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
