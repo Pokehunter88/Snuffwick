@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://d0348vvxsec4n" path="res://textures/box.png" id="3_nd71p"]
 [ext_resource type="PackedScene" uid="uid://c65cih18k7ukf" path="res://scenes/box.tscn" id="5_qjeyg"]
 [ext_resource type="TileSet" uid="uid://dapoqr7johe5s" path="res://tilesets/castle_tileset.tres" id="6_wtsjf"]
-[ext_resource type="PackedScene" uid="uid://p7uquuis5ik1" path="res://scenes/guard_marker.tscn" id="8_h3xc6"]
 [ext_resource type="PackedScene" uid="uid://dd3nhvggbyacx" path="res://scenes/guard.tscn" id="8_rnaij"]
 [ext_resource type="Texture2D" uid="uid://bhrk1xi4akil6" path="res://textures/watcher.png" id="9_h3xc6"]
 [ext_resource type="Script" uid="uid://c2qcw0f3t2rac" path="res://scripts/watcher.gd" id="10_6qxox"]
@@ -17,24 +16,29 @@
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_rnaij"]
 polygon = PackedVector2Array(181, 246, 181, 198, 176, 192, 181, 198, 261, 198, 261, 42, 181, 42, 176, 48, 181, 42, 181, 10, -21, 10, -21, 42, -16, 48, -21, 42, -101, 42, -101, 198, -21, 198, -16, 192, -21, 198, -21, 246)
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_s36qc"]
-vertices = PackedVector2Array(-4, 320, 200, 310, 268, 310, 308, 344, -14, 462, -14, 366, 115, 301, 47, 301, 226, 185, 226, 242, 200, 242, 130, 227, 130, 159, 376, 344, 494, 366, 334, 366, 376, 276, 308, 276, 294, 253, 294, 185, 334, 178, 494, 178, 47, 233, -4, 252, 24, 217, 115, 233, 62, 227, 268, 253, 334, 462, -72, 320, -174, 366, -174, 178, -72, 252, -44, 178, -44, 217, 24, 149, -14, 149, -14, 114, 334, 114, 62, 159)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5), PackedInt32Array(6, 1, 0, 7), PackedInt32Array(8, 9, 10, 11, 12), PackedInt32Array(13, 14, 15, 3), PackedInt32Array(16, 17, 18, 19, 20, 21), PackedInt32Array(22, 7, 0, 23, 24), PackedInt32Array(21, 14, 13, 16), PackedInt32Array(11, 10, 1, 6, 25), PackedInt32Array(26, 11, 25, 22), PackedInt32Array(2, 27, 18, 17, 3), PackedInt32Array(15, 28, 4, 3), PackedInt32Array(29, 0, 5, 30), PackedInt32Array(29, 30, 31, 32), PackedInt32Array(32, 31, 33, 34), PackedInt32Array(23, 32, 34, 24), PackedInt32Array(35, 36, 37, 38), PackedInt32Array(35, 38, 20, 12), PackedInt32Array(39, 26, 22, 24, 35), PackedInt32Array(19, 8, 12, 20), PackedInt32Array(35, 12, 39)])
-source_geometry_mode = 1
-source_geometry_group_name = &"navigation"
-agent_radius = 18.0
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_6qxox"]
 atlas = ExtResource("9_h3xc6")
 region = Rect2(30, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0xbq"]
+atlas = ExtResource("9_h3xc6")
+region = Rect2(75, 0, 15, 15)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gthg3"]
 atlas = ExtResource("9_h3xc6")
 region = Rect2(15, 0, 15, 15)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_pln1h"]
+atlas = ExtResource("9_h3xc6")
+region = Rect2(60, 0, 15, 15)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ntc4i"]
 atlas = ExtResource("9_h3xc6")
 region = Rect2(45, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gixj"]
+atlas = ExtResource("9_h3xc6")
+region = Rect2(90, 0, 15, 15)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bcvot"]
 animations = [{
@@ -48,10 +52,26 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_u0xbq")
+}],
+"loop": 1,
+"name": &"left_alert",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_gthg3")
 }],
 "loop": 1,
 "name": &"middle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pln1h")
+}],
+"loop": 1,
+"name": &"middle_alert",
 "speed": 5.0
 }, {
 "frames": [{
@@ -61,10 +81,25 @@ animations = [{
 "loop": 1,
 "name": &"right",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gixj")
+}],
+"loop": 1,
+"name": &"right_alert",
+"speed": 5.0
 }]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_s36qc"]
 polygon = PackedVector2Array(-1, 1, 0, -1, 1, 1, 0, -1)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_s36qc"]
+vertices = PackedVector2Array(334, 178, 494, 178, 494, 366, 334, 366, 309.4375, 314, 309.4375, 246, 334, 462, -14, 462, -14, 366, -9.4375, 314, -174, 366, -174, 178, -14, 178, -9.4375, 246, -14, 114, 334, 114)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5), PackedInt32Array(4, 3, 6, 7, 8, 9), PackedInt32Array(9, 8, 10, 11, 12, 13), PackedInt32Array(12, 14, 15, 0, 5, 13)])
+source_geometry_mode = 1
+source_geometry_group_name = &"navigation"
+agent_radius = 18.0
 
 [node name="TestScene" type="Node2D" unique_id=1878217991]
 
@@ -408,7 +443,7 @@ color = Color(0.31919998, 0.34272, 0.42, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=868219299 node_paths=PackedStringArray("player")]
 script = ExtResource("2_j8ivh")
-player = NodePath("../Y Sort/Player")
+player = NodePath("../YSort/Player")
 speed = 8.0
 
 [node name="Boxes" type="Node2D" parent="." unique_id=1435693235]
@@ -443,54 +478,41 @@ scale = Vector2(8.84, 1)
 position = Vector2(64, 343)
 scale = Vector2(2, 2)
 
-[node name="Markers" type="Node2D" parent="." unique_id=734934201]
-visible = false
-position = Vector2(63, 98)
-
-[node name="Guard Marker" parent="Markers" unique_id=546642490 instance=ExtResource("8_h3xc6")]
-position = Vector2(-61, 341)
-
-[node name="Guard Marker5" parent="Markers" unique_id=1852634423 instance=ExtResource("8_h3xc6")]
-position = Vector2(79, 341)
-
-[node name="Guard Marker2" parent="Markers" unique_id=2109732718 instance=ExtResource("8_h3xc6")]
-position = Vector2(4.199997, 272.2)
-
-[node name="Guard Marker3" parent="Markers" unique_id=1524041412 instance=ExtResource("8_h3xc6")]
-position = Vector2(169.2, 268.2)
-
-[node name="Guard Marker4" parent="Markers" unique_id=787882733 instance=ExtResource("8_h3xc6")]
-position = Vector2(178, 347)
-
-[node name="Y Sort" type="Node2D" parent="." unique_id=608745610]
+[node name="YSort" type="Node2D" parent="." unique_id=608745610]
 y_sort_enabled = true
 
-[node name="Player" parent="Y Sort" unique_id=1043669616 instance=ExtResource("1_g7g4h")]
+[node name="Player" parent="YSort" unique_id=1043669616 instance=ExtResource("1_g7g4h")]
 unique_name_in_owner = true
-position = Vector2(0, 218)
+position = Vector2(69, 235)
 
-[node name="Guard" parent="Y Sort" unique_id=1340063206 node_paths=PackedStringArray("markers") instance=ExtResource("8_rnaij")]
+[node name="Guard" parent="YSort" unique_id=1340063206 instance=ExtResource("8_rnaij")]
 position = Vector2(163, 397)
-markers = [NodePath("../../Markers/Guard Marker4"), NodePath("../../Markers/Guard Marker"), NodePath("../../Markers/Guard Marker5"), NodePath("../../Markers/Guard Marker2"), NodePath("../../Markers/Guard Marker3")]
 
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=104942700]
-visible = false
-navigation_polygon = SubResource("NavigationPolygon_s36qc")
+[node name="Guard2" parent="YSort" unique_id=817769064 instance=ExtResource("8_rnaij")]
+position = Vector2(-106, 299)
 
-[node name="Watcher" type="Sprite2D" parent="." unique_id=1291134562]
-position = Vector2(160, 114)
+[node name="PatrolPoints" type="Node2D" parent="YSort/Guard2" unique_id=918005737]
+position = Vector2(169, -201)
+
+[node name="GuardMarker" type="Marker2D" parent="YSort/Guard2/PatrolPoints" unique_id=1005372639]
+position = Vector2(-209, 241)
+gizmo_extents = 19.2
+
+[node name="Watcher" type="Sprite2D" parent="YSort" unique_id=1291134562]
+y_sort_enabled = true
+position = Vector2(152, 91)
 scale = Vector2(2, 2)
 texture = ExtResource("9_h3xc6")
 region_enabled = true
 region_rect = Rect2(0, 0, 15, 15)
 script = ExtResource("10_6qxox")
 
-[node name="Pupil" type="AnimatedSprite2D" parent="Watcher" unique_id=2125834767]
+[node name="Pupil" type="AnimatedSprite2D" parent="YSort/Watcher" unique_id=2125834767]
 light_mask = 2
 sprite_frames = SubResource("SpriteFrames_bcvot")
 animation = &"middle"
 
-[node name="MainLight" parent="Watcher" unique_id=132259717 instance=ExtResource("10_s36qc")]
+[node name="MainLight" parent="YSort/Watcher" unique_id=132259717 instance=ExtResource("10_s36qc")]
 scale = Vector2(0.5, 0.5)
 color = Color(0.28627452, 0.5294118, 1, 1)
 shadow_item_cull_mask = 23
@@ -498,13 +520,17 @@ is_object = false
 can_disable = false
 angle = 45.0
 
-[node name="ObjectLight" parent="Watcher/MainLight" index="0" unique_id=1933508581]
+[node name="ObjectLight" parent="YSort/Watcher/MainLight" index="0" unique_id=1933508581]
 shadow_item_cull_mask = 16
 
-[node name="LightOccluder2D" type="LightOccluder2D" parent="Watcher/MainLight" unique_id=64554955]
+[node name="LightOccluder2D" type="LightOccluder2D" parent="YSort/Watcher/MainLight" unique_id=64554955]
 show_behind_parent = true
 scale = Vector2(2, 2)
 occluder = SubResource("OccluderPolygon2D_s36qc")
 occluder_light_mask = 16
 
-[editable path="Watcher/MainLight"]
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=104942700]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_s36qc")
+
+[editable path="YSort/Watcher/MainLight"]

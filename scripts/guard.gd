@@ -72,6 +72,11 @@ func _ready() -> void:
 	state_sprite.play("none")
 	shader.set_shader_parameter("amount", 0.0)
 	lantern_shader.set_shader_parameter("off", false)
+	
+	#for child in _markers_container.get_children():
+		#if child is Marker2D:
+			#_points.append(child.global_position)
+	#_markers_container.queue_free()
 
 func _physics_process(delta: float) -> void:
 	if !is_instance_valid(player) or dead:
@@ -101,7 +106,7 @@ func _physics_process(delta: float) -> void:
 					suspicious_linger_time = suspicious_linger_length
 					_stop_animation()
 			if player_in_sight:
-				_change_state(State.SUSPICIOUS)
+				change_state(State.SUSPICIOUS)
 	elif state == State.ALERT and can_alert_move:
 		if global_position.distance_to(player.global_position) > 20:
 			target = player.global_position
@@ -109,13 +114,13 @@ func _physics_process(delta: float) -> void:
 			if not player_in_sight:
 				alert_time += delta
 			if alert_time > lose_interest_length:
-				_change_state(State.RECOVERING)
-				get_tree().create_timer(1.5).timeout.connect(func(): if not dead:_change_state(State.PATROL))
+				change_state(State.RECOVERING)
+				get_tree().create_timer(1.5).timeout.connect(func(): if not dead:change_state(State.PATROL))
 		else:
 			player.take_damage(1)
 			player.velocity = (player.global_position - global_position).normalized() * 400
-			_change_state(State.RECOVERING)
-			get_tree().create_timer(1.5).timeout.connect(func(): if not dead:_change_state(State.SUSPICIOUS))
+			change_state(State.RECOVERING)
+			get_tree().create_timer(1.5).timeout.connect(func(): if not dead:change_state(State.SUSPICIOUS))
 			if !is_instance_valid(player):
 				return
 	
@@ -145,21 +150,21 @@ func _physics_process(delta: float) -> void:
 		if player_in_sight:
 			if !old_player_in_sight:
 				if suspicious_linger_time <= 0:
-					_change_state(State.SUSPICIOUS)
+					change_state(State.SUSPICIOUS)
 	elif state == State.SUSPICIOUS:
 		if player_in_sight:
 			suspicious_time -= delta
 			last_seen_player = player.global_position
 			
 			if suspicious_time <= 0:
-				_change_state(State.ALERT)
+				change_state(State.ALERT)
 		else:
 			if suspicious_state == SuspiciousState.LOOKING:
 				if suspicious_linger_time > 0:
 					suspicious_linger_time -= delta
 					state_sprite.modulate = Color(1, 1, 1, clamp(suspicious_linger_time, 0, 1))
 				else:
-					_change_state(State.PATROL)
+					change_state(State.PATROL)
 	elif state == State.RECOVERING and player_in_sight:
 		last_seen_player = player.global_position
 
@@ -175,8 +180,8 @@ func _stop_animation():
 	lantern_sprite.frame = 0
 	#print("stop")
 
-func _change_state(new_state: State):
-	if !is_instance_valid(player):
+func change_state(new_state: State):
+	if !is_instance_valid(player) or dead:
 		return
 	
 	if new_state == State.PATROL:
@@ -256,7 +261,7 @@ func _look_for_player():
 	if is_colliding and player.in_light:
 		player_in_sight = true
 		if player.light_manager.in_alert_light and state != State.ALERT and state != State.RECOVERING:
-			_change_state(State.ALERT)
+			change_state(State.ALERT)
 	else:
 		player_in_sight = false
 	

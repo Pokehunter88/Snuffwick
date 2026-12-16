@@ -36,6 +36,7 @@ func _process(_delta: float) -> void:
 		var distance = origin.distance_to(end)
 		
 		if distance > light_source.radius or !light_source.enabled or !light_source.is_visible_in_tree():
+			light_source.in_light = false
 			continue
 		
 		if distance < interact_distance:
