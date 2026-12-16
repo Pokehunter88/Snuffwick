@@ -567,6 +567,7 @@ texture = ExtResource("9_h3xc6")
 region_enabled = true
 region_rect = Rect2(0, 0, 15, 15)
 script = ExtResource("10_6qxox")
+alert_distance = 350.0
 
 [node name="Pupil" type="AnimatedSprite2D" parent="YSort/Watcher" unique_id=2125834767]
 light_mask = 2

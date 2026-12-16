@@ -74,6 +74,9 @@ func generate_occluder() -> void:
 		occluder_node.occluder = occluder_poly
 
 func take_damage(amount: int):
+	Global.ScreenShake = 2
+	Global.ScreenShakeSpeed = 14
+	
 	if iframe_time > 0:
 		return
 	health -= amount

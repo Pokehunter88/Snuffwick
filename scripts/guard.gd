@@ -41,8 +41,6 @@ var is_vulnerable := true
 
 var dead := false
 
-var current_color: Color = default_color
-
 var marker_index: int = 0
 
 var ray_start := Vector2.ZERO
@@ -164,6 +162,9 @@ func _physics_process(delta: float) -> void:
 			
 			if suspicious_time <= 0:
 				change_state(State.ALERT)
+				
+				Global.ScreenShake = 1.5
+				Global.ScreenShakeSpeed = 14
 		else:
 			if suspicious_state == SuspiciousState.LOOKING:
 				if suspicious_linger_time > 0:
@@ -209,6 +210,9 @@ func change_state(new_state: State):
 	elif new_state == State.ALERT:
 		state_sprite.play("alert")
 		
+		main_light.color = default_color.lerp(Color.RED, 0.5)
+		main_light.get_child(0).color = main_light.color
+		
 		shader.set_shader_parameter("amount", 1.0)
 		
 		_stop_animation()
@@ -228,6 +232,10 @@ func change_state(new_state: State):
 		shadow_energy = 2.0
 		if !is_vulnerable:
 			get_tree().create_timer(1).timeout.connect(func(): is_vulnerable = true)
+	
+	if new_state != State.ALERT:
+		main_light.color = default_color
+		main_light.get_child(0).color = main_light.color
 	
 	state_sprite.modulate = Color(1, 1, 1, 1)
 	state = new_state

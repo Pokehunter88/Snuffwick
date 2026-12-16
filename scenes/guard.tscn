@@ -16,6 +16,7 @@ radius = 5.9999995
 height = 14.999999
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_c4sgu"]
+resource_local_to_scene = true
 shader = ExtResource("2_ywdc2")
 shader_parameter/eye_color = Color(1, 0, 0, 1)
 shader_parameter/amount = 0.0
@@ -281,6 +282,7 @@ animations = [{
 friction = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vd6r2"]
+resource_local_to_scene = true
 shader = ExtResource("6_rmy4q")
 shader_parameter/mix_color = Color(0.08235294, 0.07450981, 0.16078432, 1)
 shader_parameter/amount = 0.8850000420375

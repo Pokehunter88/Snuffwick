@@ -13,16 +13,19 @@ extends Sprite2D
 @export var turn_speed: float = 2.0
 
 @export var suspicious_length: float = 1.0
+@export var suspicious_linger_length: float = 1.0
 
 @export var alert_distance: float = 450.0
 
 var turn_time: float = 0.0
 var side_amount: float = ((turn_amount * 2) / 3) - turn_amount
 
-enum State { PATROL, SUSPICIOUS, ALERT }
+enum State { PATROL, SUSPICIOUS, LINGER, ALERT }
 var state: State = State.PATROL
 
 var suspicious_time: float = 0.0
+
+var suspicious_linger_time: float = 0.0
 
 func _ready() -> void:
 	pupil.play("middle")
@@ -33,12 +36,19 @@ func _process(delta: float) -> void:
 		state = State.SUSPICIOUS
 		suspicious_time = suspicious_length
 		state_sprite.play("suspicious")
+		state_sprite.modulate = Color.WHITE
 	
 	if state == State.SUSPICIOUS:
 		suspicious_time -= delta
+		
+		if not main_light.in_light or not player.in_light:
+			state = State.LINGER
+			suspicious_linger_time = suspicious_linger_length
+		
 		if suspicious_time < 0.0:
 			state = State.ALERT
 			state_sprite.play("alert")
+			state_sprite.modulate = Color.WHITE
 		
 			main_light.color = Color.RED
 			main_light.get_child(0).color = Color.RED
@@ -49,11 +59,20 @@ func _process(delta: float) -> void:
 			for guard in guards:
 				if guard.state != guard.State.ALERT and guard.global_position.distance_to(global_position) < alert_distance:
 					guard.change_state(guard.State.ALERT)
-	
-	if state == State.ALERT:
-		if not main_light.in_light:
-			turn_time += delta * 3
+	elif state == State.LINGER:
+		suspicious_linger_time -= delta
+		state_sprite.modulate = Color(1, 1, 1, clamp(suspicious_linger_time, 0, 1))
 		
+		if main_light.in_light and player.in_light:
+			state = State.SUSPICIOUS
+			state_sprite.modulate = Color.WHITE
+			suspicious_time = suspicious_length
+		
+		if suspicious_linger_time < 0.0:
+			state = State.PATROL
+			state_sprite.play("none")
+			state_sprite.modulate = Color.WHITE
+	elif state == State.ALERT:
 		var alert_guard = false
 		for guard in guards:
 			if guard.state == guard.State.ALERT:
@@ -61,13 +80,15 @@ func _process(delta: float) -> void:
 					guard.alert_time = 0.0
 				alert_guard = true
 		
-		if not alert_guard:
-			state = State.PATROL
-			main_light.color = start_color
-			main_light.get_child(0).color = start_color
-			state_sprite.play("none")
-	
-	if state == State.PATROL:
+		if not main_light.in_light:
+			turn_time += delta * 3
+			
+			if not alert_guard:
+				state = State.PATROL
+				main_light.color = start_color
+				main_light.get_child(0).color = start_color
+				state_sprite.play("none")
+	elif state == State.PATROL:
 		turn_time += delta
 	
 	var angle = sin(turn_time * turn_speed) * turn_amount
