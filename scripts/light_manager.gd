@@ -49,16 +49,27 @@ func _process(_delta: float) -> void:
 		query.collision_mask = collision_mask
 		
 		var result = space_state.intersect_ray(query)
-		if result:
+		
+		var angle_allowed = true
+		
+		if light_source.angle != 0:
+			var angle = light_source.global_position.angle_to_point(result.position) - light_source.global_rotation
+			
+			if angle > PI - deg_to_rad(light_source.angle) or angle < deg_to_rad(light_source.angle):
+				angle_allowed = false
+		
+		if result and angle_allowed:
 			ray_end.append(result.position)
 			currently_in_light = currently_in_light or result.collider.name == "Player"
 			lights.append(light_source)
 			is_colliding.append(result.collider.name == "Player")
 			
 			in_alert_light = in_alert_light or distance < light_source.alert_radius
+			light_source.in_light = true
 		else:
 			ray_end.append(end)
 			is_colliding.append(false)
+			light_source.in_light = false
 	
 	if currently_in_light and !in_light:
 		player_in_light.emit()

@@ -263,7 +263,7 @@ light_manager = NodePath("LightManager")
 shape = SubResource("CapsuleShape2D_bcvot")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=2101245179]
-light_mask = 2
+light_mask = 18
 material = SubResource("ShaderMaterial_bcvot")
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_g2els")

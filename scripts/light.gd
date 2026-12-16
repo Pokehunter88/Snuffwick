@@ -6,6 +6,9 @@ signal disabled
 @export var alert_radius: float = 80.0
 @export var is_object: bool = true
 @export var can_disable: bool = true
+@export var angle: float = 0.0
+
+var in_light := false
 
 func _ready() -> void:
 	$ObjectLight.color = color

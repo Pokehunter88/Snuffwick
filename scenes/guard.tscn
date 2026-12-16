@@ -498,11 +498,13 @@ alert_color = Color(1, 0.59000003, 0.59000003, 1)
 particle_scene = ExtResource("2_c4sgu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2049814605]
+visible = false
 position = Vector2(0, 1)
 scale = Vector2(2, 2)
 shape = SubResource("CapsuleShape2D_bcvot")
 
 [node name="DeadShape" type="CollisionShape2D" parent="." unique_id=1543574852]
+visible = false
 position = Vector2(0, 10)
 rotation = 1.5707964
 scale = Vector2(2, 2)
@@ -510,7 +512,7 @@ shape = SubResource("CapsuleShape2D_bcvot")
 disabled = true
 
 [node name="GuardSprite" type="AnimatedSprite2D" parent="." unique_id=407738538]
-light_mask = 2
+light_mask = 18
 y_sort_enabled = true
 material = SubResource("ShaderMaterial_c4sgu")
 scale = Vector2(2, 2)
@@ -572,6 +574,7 @@ texture = SubResource("GradientTexture2D_ywdc2")
 texture_scale = 4.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GuardSprite/StickLantern" unique_id=782775368]
+visible = false
 shape = SubResource("CircleShape2D_hss5h")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1020059934]
