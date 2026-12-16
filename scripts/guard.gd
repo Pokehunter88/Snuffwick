@@ -16,8 +16,7 @@ extends CharacterBody2D
 @onready var default_color: Color = $GuardSprite/StickLantern/Sprite/MainLight.color
 
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
-
-@export var markers: Array[Marker2D] = []
+@onready var patrol_points: Node2D = $PatrolPoints
 
 @export var chase_speed: float = 80.0
 @export var speed: float = 60.0
@@ -68,28 +67,35 @@ var can_alert_move := false
 
 var target := global_position
 
+var markers: Array[Vector2] = []
+
 func _ready() -> void:
 	state_sprite.play("none")
 	shader.set_shader_parameter("amount", 0.0)
 	lantern_shader.set_shader_parameter("off", false)
 	
-	#for child in _markers_container.get_children():
-		#if child is Marker2D:
-			#_points.append(child.global_position)
-	#_markers_container.queue_free()
+	if patrol_points == null:
+		return
+	for child in patrol_points.get_children():
+		if child is Marker2D:
+			markers.append(child.global_position)
+	patrol_points.queue_free()
 
 func _physics_process(delta: float) -> void:
 	if !is_instance_valid(player) or dead:
 		_stop_animation()
 		return
 	
+	if alert_time != 0.0:
+		Global.GuardState = str(alert_time)
+	
 	target = global_position
 	
 	if state == State.PATROL:
 		if markers.size() != 0:
-			target = markers[marker_index].global_position
+			target = markers[marker_index]
 		
-			if global_position.distance_to(markers[marker_index].global_position) < marker_change_distance:
+			if global_position.distance_to(markers[marker_index]) < marker_change_distance:
 				marker_index += 1
 				if marker_index == markers.size():
 					marker_index = 0
@@ -225,7 +231,6 @@ func change_state(new_state: State):
 	
 	state_sprite.modulate = Color(1, 1, 1, 1)
 	state = new_state
-	Global.GuardState = State.find_key(state)
 
 func _turn_animation():
 	if velocity != Vector2.ZERO:
@@ -258,7 +263,7 @@ func _look_for_player():
 		is_colliding = false
 		
 	 #and player.light_manager.lights.has($GuardSprite/MainLight)
-	if is_colliding and player.in_light:
+	if is_colliding and player.in_light and main_light.in_light:
 		player_in_sight = true
 		if player.light_manager.in_alert_light and state != State.ALERT and state != State.RECOVERING:
 			change_state(State.ALERT)
@@ -294,6 +299,7 @@ func die():
 	shadow_light.energy = 0.0
 	
 	Global.ScreenShake = 2
+	Global.ScreenShakeSpeed = 7
 	
 	if player.dash_direction.x < 0:
 		sprite.play("left_dead")

@@ -6,10 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://d0348vvxsec4n" path="res://textures/box.png" id="3_nd71p"]
 [ext_resource type="PackedScene" uid="uid://c65cih18k7ukf" path="res://scenes/box.tscn" id="5_qjeyg"]
 [ext_resource type="TileSet" uid="uid://dapoqr7johe5s" path="res://tilesets/castle_tileset.tres" id="6_wtsjf"]
+[ext_resource type="PackedScene" uid="uid://p7uquuis5ik1" path="res://scenes/guard_marker.tscn" id="8_h3xc6"]
 [ext_resource type="PackedScene" uid="uid://dd3nhvggbyacx" path="res://scenes/guard.tscn" id="8_rnaij"]
 [ext_resource type="Texture2D" uid="uid://bhrk1xi4akil6" path="res://textures/watcher.png" id="9_h3xc6"]
 [ext_resource type="Script" uid="uid://c2qcw0f3t2rac" path="res://scripts/watcher.gd" id="10_6qxox"]
 [ext_resource type="PackedScene" uid="uid://c10jfkyblblf5" path="res://scenes/main_light.tscn" id="10_s36qc"]
+[ext_resource type="Texture2D" uid="uid://5xh8wnb5d27u" path="res://textures/symbols.png" id="11_gthg3"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_hss5h"]
 
@@ -88,6 +90,44 @@ animations = [{
 }],
 "loop": 1,
 "name": &"right_alert",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ntc4i"]
+light_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qulc2"]
+atlas = ExtResource("11_gthg3")
+region = Rect2(9, 0, 9, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ima0r"]
+atlas = ExtResource("11_gthg3")
+region = Rect2(0, 0, 9, 13)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u0xbq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qulc2")
+}],
+"loop": 1,
+"name": &"alert",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"none",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ima0r")
+}],
+"loop": 1,
+"name": &"suspicious",
 "speed": 5.0
 }]
 
@@ -488,15 +528,36 @@ position = Vector2(69, 235)
 [node name="Guard" parent="YSort" unique_id=1340063206 instance=ExtResource("8_rnaij")]
 position = Vector2(163, 397)
 
+[node name="PatrolPoints" type="Node2D" parent="YSort/Guard" unique_id=272837380]
+
+[node name="Point" parent="YSort/Guard/PatrolPoints" unique_id=546642490 instance=ExtResource("8_h3xc6")]
+position = Vector2(-132.8, 56.200012)
+
+[node name="Point2" parent="YSort/Guard/PatrolPoints" unique_id=1263237853 instance=ExtResource("8_h3xc6")]
+position = Vector2(129, 55)
+
+[node name="Point3" parent="YSort/Guard/PatrolPoints" unique_id=412746295 instance=ExtResource("8_h3xc6")]
+position = Vector2(106, -11)
+
+[node name="Point4" parent="YSort/Guard/PatrolPoints" unique_id=832940137 instance=ExtResource("8_h3xc6")]
+position = Vector2(-117, -7)
+
 [node name="Guard2" parent="YSort" unique_id=817769064 instance=ExtResource("8_rnaij")]
 position = Vector2(-106, 299)
 
 [node name="PatrolPoints" type="Node2D" parent="YSort/Guard2" unique_id=918005737]
-position = Vector2(169, -201)
 
-[node name="GuardMarker" type="Marker2D" parent="YSort/Guard2/PatrolPoints" unique_id=1005372639]
-position = Vector2(-209, 241)
-gizmo_extents = 19.2
+[node name="Point" parent="YSort/Guard2/PatrolPoints" unique_id=595391429 instance=ExtResource("8_h3xc6")]
+position = Vector2(-40, 40)
+
+[node name="Point2" parent="YSort/Guard2/PatrolPoints" unique_id=1952120255 instance=ExtResource("8_h3xc6")]
+position = Vector2(40, 40)
+
+[node name="Point3" parent="YSort/Guard2/PatrolPoints" unique_id=1689452067 instance=ExtResource("8_h3xc6")]
+position = Vector2(40, -40)
+
+[node name="Point4" parent="YSort/Guard2/PatrolPoints" unique_id=812832124 instance=ExtResource("8_h3xc6")]
+position = Vector2(-40, -40)
 
 [node name="Watcher" type="Sprite2D" parent="YSort" unique_id=1291134562]
 y_sort_enabled = true
@@ -511,6 +572,13 @@ script = ExtResource("10_6qxox")
 light_mask = 2
 sprite_frames = SubResource("SpriteFrames_bcvot")
 animation = &"middle"
+
+[node name="StateSprite" type="AnimatedSprite2D" parent="YSort/Watcher" unique_id=974587419]
+z_index = 2
+material = SubResource("CanvasItemMaterial_ntc4i")
+position = Vector2(0, -15.35)
+sprite_frames = SubResource("SpriteFrames_u0xbq")
+animation = &"none"
 
 [node name="MainLight" parent="YSort/Watcher" unique_id=132259717 instance=ExtResource("10_s36qc")]
 scale = Vector2(0.5, 0.5)

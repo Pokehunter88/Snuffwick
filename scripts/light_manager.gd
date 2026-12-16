@@ -16,7 +16,7 @@ var is_colliding := []
 
 var in_light := false
 var in_alert_light := false
-var lights: Array[Light] = []
+#var lights: Array[Light] = []
 
 var collision_mask: int = (1 << 0) | (1 << 1) | (1 << 2)
 
@@ -28,7 +28,7 @@ func _process(_delta: float) -> void:
 	is_colliding = []
 	in_alert_light = false
 	
-	lights = []
+	#lights = []
 	for light_source in light_sources:
 		var origin = light_source.global_position
 		var end = global_position
@@ -62,7 +62,7 @@ func _process(_delta: float) -> void:
 		if result and angle_allowed:
 			ray_end.append(result.position)
 			currently_in_light = currently_in_light or result.collider.name == "Player"
-			lights.append(light_source)
+			#lights.append(light_source)
 			is_colliding.append(result.collider.name == "Player")
 			
 			in_alert_light = in_alert_light or distance < light_source.alert_radius
