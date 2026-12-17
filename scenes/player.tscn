@@ -251,6 +251,7 @@ offsets = PackedFloat32Array(0, 0.26409495, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0.97255844, 0.9699017, 0.9691669, 0.9691669, 0.11, 0.023833336, 0, 0)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_bcvot"]
+cull_mode = 2
 polygon = PackedVector2Array(-4, -20, 4, -20, 12, -10, 12, -4, 8, -2, 8, 0, 12, 4, 10, 20, 2, 20, 2, 14, -2, 14, -2, 20, -10, 20, -12, 4, -8, 0, -8, -2, -12, -4, -12, -10)
 
 [node name="Player" type="CharacterBody2D" unique_id=1043669616 node_paths=PackedStringArray("light_manager")]
@@ -287,6 +288,7 @@ color_ramp = SubResource("Gradient_bcvot")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1612706624]
 show_behind_parent = true
+z_index = -2
 occluder = SubResource("OccluderPolygon2D_bcvot")
 occluder_light_mask = 9
 

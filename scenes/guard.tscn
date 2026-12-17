@@ -535,6 +535,7 @@ simplification_epsilon = 0.0
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="GuardSprite" unique_id=186154809]
 show_behind_parent = true
+z_index = -2
 occluder = SubResource("OccluderPolygon2D_sstcd")
 occluder_light_mask = 10
 

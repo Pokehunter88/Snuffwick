@@ -224,7 +224,7 @@ func change_state(new_state: State):
 		
 		velocity = player.global_position - global_position
 		_turn_animation()
-		#_stop_animation()
+		_stop_animation()
 		velocity = Vector2.ZERO
 		shader.set_shader_parameter("amount", 0.0)
 	elif new_state == State.ALERT:

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://p7uquuis5ik1" path="res://scenes/guard_marker.tscn" id="8_h3xc6"]
 [ext_resource type="PackedScene" uid="uid://dd3nhvggbyacx" path="res://scenes/guard.tscn" id="8_rnaij"]
 [ext_resource type="PackedScene" uid="uid://cjp4u7s2bpf2o" path="res://scenes/watcher.tscn" id="9_h3xc6"]
+[ext_resource type="PackedScene" uid="uid://20vpceqnlgu4" path="res://scenes/candle.tscn" id="10_s36qc"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_hss5h"]
 
@@ -404,10 +405,10 @@ y_sort_enabled = true
 
 [node name="Player" parent="YSort" unique_id=1043669616 instance=ExtResource("1_g7g4h")]
 unique_name_in_owner = true
-position = Vector2(69, 235)
+position = Vector2(105, 289)
 
 [node name="Guard" parent="YSort" unique_id=817769064 instance=ExtResource("8_rnaij")]
-position = Vector2(279, 269)
+position = Vector2(286, 246)
 
 [node name="PatrolPoints" type="Node2D" parent="YSort/Guard" unique_id=918005737]
 
@@ -425,6 +426,9 @@ position = Vector2(-40, -40)
 
 [node name="Watcher" parent="YSort" unique_id=2031091467 instance=ExtResource("9_h3xc6")]
 position = Vector2(152, 91)
+
+[node name="Candle" parent="." unique_id=634575434 instance=ExtResource("10_s36qc")]
+position = Vector2(-65, 113)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=104942700]
 visible = false
