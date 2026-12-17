@@ -492,6 +492,16 @@ fill_to = Vector2(0.8000001, 0.20000002)
 [sub_resource type="CircleShape2D" id="CircleShape2D_hss5h"]
 radius = 26.08
 
+[sub_resource type="Gradient" id="Gradient_3ggfo"]
+interpolation_mode = 2
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vd6r2"]
+gradient = SubResource("Gradient_3ggfo")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8518519, 0.17378917)
+
 [node name="Guard" type="CharacterBody2D" unique_id=1340063206 groups=["guards"]]
 y_sort_enabled = true
 collision_layer = 4
@@ -586,6 +596,13 @@ radius = 35.25
 [node name="Timer" type="Timer" parent="." unique_id=685822063]
 wait_time = 0.1
 autostart = true
+
+[node name="Marker" type="Sprite2D" parent="." unique_id=1681403479]
+visible = false
+self_modulate = Color(0.14374056, 0.64482194, 0, 1)
+z_index = 5
+scale = Vector2(0.49, 0.49)
+texture = SubResource("GradientTexture2D_vd6r2")
 
 [connection signal="animation_changed" from="GuardSprite" to="GuardSprite" method="_on_animation_changed"]
 [connection signal="frame_changed" from="GuardSprite" to="GuardSprite" method="_on_frame_changed"]

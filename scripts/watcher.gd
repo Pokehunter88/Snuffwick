@@ -59,6 +59,7 @@ func _process(delta: float) -> void:
 			for guard in guards:
 				if guard.state != guard.State.ALERT and guard.global_position.distance_to(global_position) < alert_distance:
 					guard.change_state(guard.State.ALERT)
+					guard.last_seen_player = player.global_position
 	elif state == State.LINGER:
 		suspicious_linger_time -= delta
 		state_sprite.modulate = Color(1, 1, 1, clamp(suspicious_linger_time, 0, 1))
@@ -78,6 +79,7 @@ func _process(delta: float) -> void:
 			if guard.state == guard.State.ALERT:
 				if main_light.in_light:
 					guard.alert_time = 0.0
+					guard.last_seen_player = player.global_position
 				alert_guard = true
 		
 		if not main_light.in_light:

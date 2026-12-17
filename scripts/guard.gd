@@ -27,7 +27,7 @@ extends CharacterBody2D
 @export var suspicious_length: float = 1.0
 @export var suspicious_linger_length: float = 3.0
 
-@export var lose_interest_length: float = 5.0
+@export var lose_interest_length: float = 15.0
 
 @export var alert_color: Color = Color.RED
 @export var shadow_energy: float = 2.0
@@ -54,8 +54,11 @@ enum SuspiciousState { WAITING, MOVING, LOOKING }
 var suspicious_state: SuspiciousState = SuspiciousState.WAITING
 
 var player_in_sight := false
+var player_in_line_of_sight := false
 var suspicious_time = 0.0
 var suspicious_linger_time = 0.0
+
+var looking_for_player := false
 
 var alert_time = 0.0
 
@@ -87,6 +90,8 @@ func _physics_process(delta: float) -> void:
 	if alert_time != 0.0:
 		Global.GuardState = str(alert_time)
 	
+	$Marker.global_position = last_seen_player
+	
 	target = global_position
 	
 	if state == State.PATROL:
@@ -113,7 +118,12 @@ func _physics_process(delta: float) -> void:
 				change_state(State.SUSPICIOUS)
 	elif state == State.ALERT and can_alert_move:
 		if global_position.distance_to(player.global_position) > 20:
-			target = player.global_position
+			target = last_seen_player
+			
+			if global_position.distance_to(target) < 20 and not player_in_line_of_sight:
+				change_state(State.SUSPICIOUS)
+				looking_for_player = true
+				print("reset")
 			
 			if not player_in_sight:
 				alert_time += delta
@@ -121,12 +131,12 @@ func _physics_process(delta: float) -> void:
 				change_state(State.RECOVERING)
 				get_tree().create_timer(1.5).timeout.connect(func(): if not dead:change_state(State.PATROL))
 		else:
+			if !is_instance_valid(player):
+				return
 			player.take_damage(1)
 			player.velocity = (player.global_position - global_position).normalized() * 400
 			change_state(State.RECOVERING)
 			get_tree().create_timer(1.5).timeout.connect(func(): if not dead:change_state(State.SUSPICIOUS))
-			if !is_instance_valid(player):
-				return
 	
 	# For controlling guard
 	#move_dir = Vector2(Input.get_axis("move_left", "move_right"),
@@ -156,6 +166,14 @@ func _physics_process(delta: float) -> void:
 				if suspicious_linger_time <= 0:
 					change_state(State.SUSPICIOUS)
 	elif state == State.SUSPICIOUS:
+		if looking_for_player and player_in_line_of_sight:
+			change_state(State.ALERT)
+			
+			Global.ScreenShake = 1.5
+			Global.ScreenShakeSpeed = 14
+			can_alert_move = true 
+			_start_animation()
+		
 		if player_in_sight:
 			suspicious_time -= delta
 			last_seen_player = player.global_position
@@ -174,6 +192,8 @@ func _physics_process(delta: float) -> void:
 					change_state(State.PATROL)
 	elif state == State.RECOVERING and player_in_sight:
 		last_seen_player = player.global_position
+	elif state == State.ALERT and player_in_line_of_sight:
+		last_seen_player = player.global_position
 
 func _start_animation():
 	sprite.speed_scale = 1.0
@@ -191,6 +211,8 @@ func change_state(new_state: State):
 	if !is_instance_valid(player) or dead:
 		return
 	
+	looking_for_player = false
+	
 	if new_state == State.PATROL:
 		state_sprite.play("none")
 		shader.set_shader_parameter("amount", 0.0)
@@ -201,7 +223,6 @@ func change_state(new_state: State):
 			suspicious_time = 1
 		suspicious_state = SuspiciousState.WAITING
 		
-		last_seen_player = player.global_position
 		velocity = last_seen_player - global_position
 		_turn_animation()
 		_stop_animation()
@@ -271,6 +292,11 @@ func _look_for_player():
 		is_colliding = false
 		
 	 #and player.light_manager.lights.has($GuardSprite/MainLight)
+	if is_colliding:
+		player_in_line_of_sight = true
+	else:
+		player_in_line_of_sight = false
+		
 	if is_colliding and player.in_light and main_light.in_light:
 		player_in_sight = true
 		if player.light_manager.in_alert_light and state != State.ALERT and state != State.RECOVERING:
@@ -281,7 +307,9 @@ func _look_for_player():
 	if is_colliding and !player.in_light and is_vulnerable and global_position.distance_to(player.global_position) < hit_range and player.dash_time > 0:
 		die()
 	
-	queue_redraw()
+	if player.light_manager.show_debug_lines:
+		queue_redraw()
+		nav_agent.debug_enabled = true
 
 func die():
 	dead = true
