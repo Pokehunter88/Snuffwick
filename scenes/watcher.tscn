@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://cjp4u7s2bpf2o"]
+
+[ext_resource type="Texture2D" uid="uid://bhrk1xi4akil6" path="res://textures/watcher.png" id="1_y5rbt"]
+[ext_resource type="Script" uid="uid://c2qcw0f3t2rac" path="res://scripts/watcher.gd" id="2_fyf0u"]
+[ext_resource type="Texture2D" uid="uid://5xh8wnb5d27u" path="res://textures/symbols.png" id="3_uc1i2"]
+[ext_resource type="PackedScene" uid="uid://c10jfkyblblf5" path="res://scenes/main_light.tscn" id="4_acp5x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qxox"]
+atlas = ExtResource("1_y5rbt")
+region = Rect2(30, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0xbq"]
+atlas = ExtResource("1_y5rbt")
+region = Rect2(75, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gthg3"]
+atlas = ExtResource("1_y5rbt")
+region = Rect2(15, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pln1h"]
+atlas = ExtResource("1_y5rbt")
+region = Rect2(60, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntc4i"]
+atlas = ExtResource("1_y5rbt")
+region = Rect2(45, 0, 15, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gixj"]
+atlas = ExtResource("1_y5rbt")
+region = Rect2(90, 0, 15, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bcvot"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6qxox")
+}],
+"loop": 1,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0xbq")
+}],
+"loop": 1,
+"name": &"left_alert",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gthg3")
+}],
+"loop": 1,
+"name": &"middle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pln1h")
+}],
+"loop": 1,
+"name": &"middle_alert",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntc4i")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gixj")
+}],
+"loop": 1,
+"name": &"right_alert",
+"speed": 5.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ntc4i"]
+light_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qulc2"]
+atlas = ExtResource("3_uc1i2")
+region = Rect2(9, 0, 9, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ima0r"]
+atlas = ExtResource("3_uc1i2")
+region = Rect2(0, 0, 9, 13)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u0xbq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qulc2")
+}],
+"loop": 1,
+"name": &"alert",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"none",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ima0r")
+}],
+"loop": 1,
+"name": &"suspicious",
+"speed": 5.0
+}]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_s36qc"]
+polygon = PackedVector2Array(-1, 1, 0, -1, 1, 1, 0, -1)
+
+[node name="Watcher" type="Sprite2D" unique_id=2031091467]
+y_sort_enabled = true
+scale = Vector2(2, 2)
+texture = ExtResource("1_y5rbt")
+region_enabled = true
+region_rect = Rect2(0, 0, 15, 15)
+script = ExtResource("2_fyf0u")
+alert_distance = 350.0
+
+[node name="Pupil" type="AnimatedSprite2D" parent="." unique_id=1671212565]
+light_mask = 2
+sprite_frames = SubResource("SpriteFrames_bcvot")
+animation = &"middle"
+
+[node name="StateSprite" type="AnimatedSprite2D" parent="." unique_id=940548355]
+z_index = 2
+material = SubResource("CanvasItemMaterial_ntc4i")
+position = Vector2(0, -15.35)
+sprite_frames = SubResource("SpriteFrames_u0xbq")
+animation = &"none"
+
+[node name="MainLight" parent="." unique_id=132259717 instance=ExtResource("4_acp5x")]
+scale = Vector2(0.5, 0.5)
+color = Color(0.28627452, 0.5294118, 1, 1)
+shadow_item_cull_mask = 23
+is_object = false
+can_disable = false
+angle = 45.0
+
+[node name="ObjectLight" parent="MainLight" index="0" unique_id=1933508581]
+shadow_item_cull_mask = 16
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="MainLight" unique_id=1018245871]
+show_behind_parent = true
+scale = Vector2(2, 2)
+occluder = SubResource("OccluderPolygon2D_s36qc")
+occluder_light_mask = 16
+
+[editable path="MainLight"]

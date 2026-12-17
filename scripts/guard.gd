@@ -87,8 +87,7 @@ func _physics_process(delta: float) -> void:
 		_stop_animation()
 		return
 	
-	if alert_time != 0.0:
-		Global.GuardState = str(alert_time)
+	Global.GuardState = str(velocity)
 	
 	$Marker.global_position = last_seen_player
 	
@@ -223,9 +222,9 @@ func change_state(new_state: State):
 			suspicious_time = 1
 		suspicious_state = SuspiciousState.WAITING
 		
-		velocity = last_seen_player - global_position
+		velocity = player.global_position - global_position
 		_turn_animation()
-		_stop_animation()
+		#_stop_animation()
 		velocity = Vector2.ZERO
 		shader.set_shader_parameter("amount", 0.0)
 	elif new_state == State.ALERT:
