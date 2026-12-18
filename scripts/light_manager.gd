@@ -61,9 +61,9 @@ func _process(_delta: float) -> void:
 		
 		if result and angle_allowed:
 			ray_end.append(result.position)
-			currently_in_light = currently_in_light or result.collider.name == "Player"
+			currently_in_light = currently_in_light or result.collider.name == "LightHitbox"
 			#lights.append(light_source)
-			is_colliding.append(result.collider.name == "Player")
+			is_colliding.append(result.collider.name == "LightHitbox")
 			
 			in_alert_light = in_alert_light or distance < light_source.alert_radius
 			light_source.in_light = true

@@ -505,6 +505,7 @@ fill_to = Vector2(0.8518519, 0.17378917)
 [node name="Guard" type="CharacterBody2D" unique_id=1340063206 groups=["guards"]]
 y_sort_enabled = true
 collision_layer = 4
+collision_mask = 17
 script = ExtResource("2_k0dx2")
 alert_color = Color(1, 0.59000003, 0.59000003, 1)
 particle_scene = ExtResource("2_c4sgu")

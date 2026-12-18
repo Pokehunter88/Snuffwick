@@ -286,7 +286,7 @@ func _look_for_player():
 	if result:
 		ray_start = origin
 		ray_end = result.position
-		is_colliding = result.collider.name == "Player"
+		is_colliding = result.collider.name == "LightHitbox"
 	else:
 		is_colliding = false
 		

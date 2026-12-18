@@ -7,8 +7,12 @@
 [ext_resource type="Script" uid="uid://dd847kv7nalmk" path="res://scripts/light_manager.gd" id="3_qhqgy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bcvot"]
-radius = 12.0
-height = 40.0
+radius = 8.0
+height = 24.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pwiyb"]
+radius = 3.0
+height = 24.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bcvot"]
 shader = ExtResource("2_qlg0r")
@@ -257,11 +261,22 @@ polygon = PackedVector2Array(-4, -20, 4, -20, 12, -10, 12, -4, 8, -2, 8, 0, 12, 
 [node name="Player" type="CharacterBody2D" unique_id=1043669616 node_paths=PackedStringArray("light_manager")]
 y_sort_enabled = true
 collision_layer = 2
+collision_mask = 17
 script = ExtResource("1_g2els")
 light_manager = NodePath("LightManager")
 
-[node name="PlayerCollider" type="CollisionShape2D" parent="." unique_id=367555360]
+[node name="LightHitbox" type="StaticBody2D" parent="." unique_id=545080279]
+collision_layer = 2
+collision_mask = 0
+
+[node name="PlayerCollider" type="CollisionShape2D" parent="LightHitbox" unique_id=367555360]
+z_index = 1
 shape = SubResource("CapsuleShape2D_bcvot")
+
+[node name="PlayerFeetCollider" type="CollisionShape2D" parent="." unique_id=1401080290]
+position = Vector2(0, 17)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_pwiyb")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=2101245179]
 light_mask = 18
