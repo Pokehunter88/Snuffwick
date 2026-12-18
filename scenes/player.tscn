@@ -292,7 +292,7 @@ script = ExtResource("3_qhqgy")
 [node name="DashTrail" type="CPUParticles2D" parent="." unique_id=1972750556]
 material = SubResource("CanvasItemMaterial_6qxox")
 emitting = false
-amount = 200
+amount = 100
 emission_shape = 3
 emission_rect_extents = Vector2(12, 20)
 gravity = Vector2(0, 0)

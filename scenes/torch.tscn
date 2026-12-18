@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bll8bd6i637fh"]
+
+[ext_resource type="Texture2D" uid="uid://dhfxh153cbax6" path="res://textures/torch.png" id="1_my26j"]
+[ext_resource type="PackedScene" uid="uid://c10jfkyblblf5" path="res://scenes/main_light.tscn" id="2_o2tjn"]
+
+[node name="Torch" type="Sprite2D" unique_id=634575434]
+y_sort_enabled = true
+scale = Vector2(2, 2)
+texture = ExtResource("1_my26j")
+hframes = 2
+region_enabled = true
+region_rect = Rect2(0, 0, 18, 18)
+
+[node name="MainLight" parent="." unique_id=132259717 instance=ExtResource("2_o2tjn")]
+position = Vector2(0, -3.5)
+scale = Vector2(0.35, 0.35)
+radius = 84.0
