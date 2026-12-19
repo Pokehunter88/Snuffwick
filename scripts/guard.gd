@@ -87,7 +87,7 @@ func _physics_process(delta: float) -> void:
 		_stop_animation()
 		return
 	
-	Global.GuardState = str(velocity)
+	Global.GuardState = str(player_in_sight)
 	
 	$Marker.global_position = last_seen_player
 	

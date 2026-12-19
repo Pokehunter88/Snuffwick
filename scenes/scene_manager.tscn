@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://0sqok4gvyj3w"]
+
+[ext_resource type="Script" uid="uid://cdfbt06yj7jcs" path="res://scenes/scene_manager.gd" id="1_we8k5"]
+[ext_resource type="PackedScene" uid="uid://c7o4qrw3q6t23" path="res://scenes/command.tscn" id="2_65mdo"]
+
+[node name="SceneManager" type="Node2D" unique_id=1397040720]
+script = ExtResource("1_we8k5")
+
+[node name="Command" parent="." unique_id=238683265 instance=ExtResource("2_65mdo")]
