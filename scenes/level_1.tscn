@@ -56,7 +56,7 @@ tile_set = ExtResource("3_2os1m")
 
 [node name="Player" parent="YSort" unique_id=1043669616 instance=ExtResource("6_2aecg")]
 unique_name_in_owner = true
-position = Vector2(276, 242)
+position = Vector2(527, 199)
 
 [node name="Lights" type="Node2D" parent="YSort" unique_id=1959828532]
 y_sort_enabled = true

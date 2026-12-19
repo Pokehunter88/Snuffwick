@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Snuffwick"
-run/main_scene="uid://h6lp7pwefd1h"
+run/main_scene="uid://ctxnm1j4iwp46"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

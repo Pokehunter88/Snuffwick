@@ -87,7 +87,7 @@ func _physics_process(delta: float) -> void:
 		_stop_animation()
 		return
 	
-	Global.GuardState = str(player_in_sight)
+	Global.GuardState = str(SuspiciousState.find_key(suspicious_state))
 	
 	$Marker.global_position = last_seen_player
 	
@@ -286,7 +286,7 @@ func _look_for_player():
 	if result:
 		ray_start = origin
 		ray_end = result.position
-		is_colliding = result.collider.name == "LightHitbox"
+		is_colliding = result.collider.name == "LightHitbox" || result.collider.name == "Player"
 	else:
 		is_colliding = false
 		
