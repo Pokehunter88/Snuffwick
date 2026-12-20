@@ -5,6 +5,7 @@ class_name Player
 
 @onready var player_sprite: AnimatedSprite2D = $PlayerSprite
 @onready var shader := $PlayerSprite.material as ShaderMaterial
+@onready var dash_image := $DashImage
 
 @export var light_manager: LightManager
 
@@ -34,6 +35,7 @@ var dash_cooldown_time: float = 0.0
 var dash_direction := Vector2.ZERO
 
 var in_light := false
+var dash_collision_mask: int = (1 << 0) | (1 << 4)
 
 var old_move_dir := Vector2.ZERO
 
@@ -115,6 +117,28 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, delta * deaccelertion)
 		velocity.y = move_toward(velocity.y, 0, delta * deaccelertion)
 	
+	if move_dir != Vector2.ZERO and !light_manager.in_light and dash_time <= 0 and dash_cooldown_time <= 0:
+		var dash_position = move_dir.normalized() * dash_speed * dash_length
+		
+		dash_image.global_position = _dash_cast(global_position + dash_position + Vector2(0, 17)) - Vector2(0, 17)
+		
+		if dash_image.global_position.distance_to(global_position) > 10:
+			dash_image.emitting = true
+			
+			if light_manager.check_dash_position(dash_image.global_position):
+				dash_image.color_initial_ramp.set_color(0, Color.RED)
+			else:
+				dash_image.color_initial_ramp.set_color(0, Color.WHITE)
+			
+			if velocity == Vector2.ZERO:
+				velocity = move_dir
+				_turn_animation(false)
+				velocity = Vector2.ZERO
+		else:
+			dash_image.emitting = false
+	else:
+		dash_image.emitting = false
+	
 	if Input.is_action_just_pressed("dash") and !light_manager.in_light and dash_time <= 0 and dash_cooldown_time <= 0:
 		dash_time = dash_length
 		if move_dir != Vector2.ZERO:
@@ -184,6 +208,22 @@ func _physics_process(delta: float) -> void:
 	
 	if move_dir != Vector2.ZERO:
 		old_move_dir = move_dir
+
+func _dash_cast(end: Vector2):
+	var origin = global_position + Vector2(0, 17)
+	
+	var space_state = get_world_2d().direct_space_state
+	
+	var query = PhysicsRayQueryParameters2D.create(origin, end)
+	query.collision_mask = dash_collision_mask
+	
+	var result = space_state.intersect_ray(query)
+	
+	if result:
+		print(result.collider.name)
+		return result.position - (origin.direction_to(result.position) * 12.0)
+	else:
+		return end
 
 func _dash_animation():
 	if player_sprite.animation.contains("right"):

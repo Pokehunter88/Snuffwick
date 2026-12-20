@@ -275,7 +275,8 @@ func _turn_animation():
 
 func _look_for_player():
 	var origin = global_position
-	var end = player.global_position
+	var player_position = player.global_position
+	var end = player_position + (origin.direction_to(player_position) * 64.0)
 	
 	var space_state = get_world_2d().direct_space_state
 	
@@ -283,8 +284,10 @@ func _look_for_player():
 	
 	var result = space_state.intersect_ray(query)
 	
+	ray_start = origin
+	ray_end = end
+	
 	if result:
-		ray_start = origin
 		ray_end = result.position
 		is_colliding = result.collider.name == "LightHitbox" || result.collider.name == "Player"
 	else:

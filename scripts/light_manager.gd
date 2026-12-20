@@ -16,9 +16,9 @@ var is_colliding := []
 
 var in_light := false
 var in_alert_light := false
-#var lights: Array[Light] = []
 
 var collision_mask: int = (1 << 0) | (1 << 1) | (1 << 2)
+var dash_collision_mask: int = (1 << 0) | (1 << 5) | (1 << 2)
 
 func _process(_delta: float) -> void:
 	var currently_in_light := false
@@ -84,6 +84,43 @@ func _process(_delta: float) -> void:
 		queue_redraw()
 	if show_debug_lines:
 		queue_redraw()
+
+func check_dash_position(dash_position: Vector2):
+	var currently_in_light := false
+	
+	for light_source in light_sources:
+		var origin = light_source.global_position
+		var end = dash_position
+		
+		var distance = origin.distance_to(end)
+		
+		if distance > light_source.radius or !light_source.enabled or !light_source.is_visible_in_tree():
+			light_source.in_light = false
+			continue
+		
+		if distance < interact_distance:
+			_check_interact(light_source)
+		
+		var space_state = get_world_2d().direct_space_state
+		
+		var query = PhysicsRayQueryParameters2D.create(origin, end)
+		query.hit_from_inside = true
+		query.collision_mask = dash_collision_mask
+		
+		var result = space_state.intersect_ray(query)
+		
+		var angle_allowed = true
+		
+		if result and light_source.angle != 0:
+			var angle = light_source.global_position.angle_to_point(result.position) - light_source.global_rotation
+			
+			if angle > PI - deg_to_rad(light_source.angle) or angle < deg_to_rad(light_source.angle):
+				angle_allowed = false
+		
+		if result and angle_allowed:
+			currently_in_light = currently_in_light or (result.collider.name == "LightHitbox"  or result.collider.name == "Player")
+	
+	return currently_in_light
 
 func _check_interact(light_source: PointLight2D):
 	if Input.is_action_just_pressed("interact"):
