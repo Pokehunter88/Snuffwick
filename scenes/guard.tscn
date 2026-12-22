@@ -15,6 +15,10 @@
 radius = 5.9999995
 height = 14.999999
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s36qc"]
+radius = 1.5
+height = 14.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_c4sgu"]
 resource_local_to_scene = true
 shader = ExtResource("2_ywdc2")
@@ -510,19 +514,27 @@ script = ExtResource("2_k0dx2")
 alert_color = Color(1, 0.59000003, 0.59000003, 1)
 particle_scene = ExtResource("2_c4sgu")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2049814605]
-visible = false
+[node name="GuardLightHitbox" type="StaticBody2D" parent="." unique_id=923412100]
+collision_layer = 4
+collision_mask = 0
+
+[node name="GuardCollider" type="CollisionShape2D" parent="GuardLightHitbox" unique_id=2049814605]
 position = Vector2(0, 1)
 scale = Vector2(2, 2)
 shape = SubResource("CapsuleShape2D_bcvot")
 
-[node name="DeadShape" type="CollisionShape2D" parent="." unique_id=1543574852]
-visible = false
+[node name="DeadShape" type="CollisionShape2D" parent="GuardLightHitbox" unique_id=1543574852]
 position = Vector2(0, 10)
 rotation = 1.5707964
 scale = Vector2(2, 2)
 shape = SubResource("CapsuleShape2D_bcvot")
 disabled = true
+
+[node name="FeetCollider" type="CollisionShape2D" parent="." unique_id=1692590815]
+position = Vector2(0, 19)
+rotation = 1.5707964
+scale = Vector2(2, 2)
+shape = SubResource("CapsuleShape2D_s36qc")
 
 [node name="GuardSprite" type="AnimatedSprite2D" parent="." unique_id=407738538]
 light_mask = 18
@@ -591,10 +603,6 @@ texture_scale = 4.0
 visible = false
 shape = SubResource("CircleShape2D_hss5h")
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1020059934]
-path_desired_distance = 5.0
-radius = 35.25
-
 [node name="Timer" type="Timer" parent="." unique_id=685822063]
 wait_time = 0.1
 autostart = true
@@ -605,6 +613,20 @@ self_modulate = Color(0.14374056, 0.64482194, 0, 1)
 z_index = 5
 scale = Vector2(0.49, 0.49)
 texture = SubResource("GradientTexture2D_vd6r2")
+
+[node name="Marker2" type="Sprite2D" parent="." unique_id=596328846]
+visible = false
+self_modulate = Color(0.64, 0, 0, 1)
+z_index = 5
+scale = Vector2(0.49, 0.49)
+texture = SubResource("GradientTexture2D_vd6r2")
+
+[node name="Offset" type="Node2D" parent="." unique_id=483482538]
+position = Vector2(0, 18)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="Offset" unique_id=1020059934]
+path_desired_distance = 5.0
+radius = 35.25
 
 [connection signal="animation_changed" from="GuardSprite" to="GuardSprite" method="_on_animation_changed"]
 [connection signal="frame_changed" from="GuardSprite" to="GuardSprite" method="_on_frame_changed"]

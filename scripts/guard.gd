@@ -15,10 +15,11 @@ extends CharacterBody2D
 
 @onready var default_color: Color = $GuardSprite/StickLantern/Sprite/MainLight.color
 
-@onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
+@onready var nav_offset: Node2D = $Offset
+@onready var nav_agent: NavigationAgent2D = $Offset/NavigationAgent2D
 @onready var patrol_points: Node2D = $PatrolPoints
 
-@export var chase_speed: float = 80.0
+@export var chase_speed: float = 100.0
 @export var speed: float = 60.0
 @export var deaccelertion: float = 1500.0
 
@@ -87,9 +88,10 @@ func _physics_process(delta: float) -> void:
 		_stop_animation()
 		return
 	
-	Global.GuardState = str(SuspiciousState.find_key(suspicious_state))
+	Global.GuardState = str(nav_agent.is_navigation_finished())
 	
-	$Marker.global_position = last_seen_player
+	$Marker.global_position = nav_agent.target_position
+	$Marker2.global_position = target
 	
 	target = global_position
 	
@@ -142,7 +144,7 @@ func _physics_process(delta: float) -> void:
 	#Input.get_axis("move_up", "move_down")) 
 	
 	var next_path_pos: Vector2 = nav_agent.get_next_path_position()
-	var move_dir: Vector2 = Vector2.ZERO if nav_agent.is_navigation_finished() else global_position.direction_to(next_path_pos)
+	var move_dir: Vector2 = Vector2.ZERO if nav_agent.is_navigation_finished() else nav_offset.global_position.direction_to(next_path_pos)
 	
 	if move_dir != Vector2.ZERO:
 		velocity = (speed if state != State.ALERT else chase_speed) * move_dir.normalized()
@@ -281,6 +283,7 @@ func _look_for_player():
 	var space_state = get_world_2d().direct_space_state
 	
 	var query = PhysicsRayQueryParameters2D.create(origin, end)
+	query.collision_mask = 0xFFFFFFFF ^ (1 << 2)
 	
 	var result = space_state.intersect_ray(query)
 	
@@ -344,8 +347,8 @@ func die():
 	else:
 		sprite.play("right_dead")
 	
-	$CollisionShape2D.disabled = true
-	$DeadShape.disabled = false
+	$GuardLightHitbox/GuardCollider.disabled = true
+	$GuardLightHitbox/DeadShape.disabled = false
 
 func _draw() -> void:
 	if player.light_manager.show_debug_lines and not dead:
@@ -361,4 +364,4 @@ func _on_main_light_disabled() -> void:
 
 func _on_timer_timeout() -> void:
 	if target:
-		nav_agent.target_position = target
+		nav_agent.target_position = target + nav_offset.position

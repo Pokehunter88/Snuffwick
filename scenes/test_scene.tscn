@@ -395,21 +395,21 @@ y_sort_enabled = true
 
 [node name="Player" parent="YSort" unique_id=1043669616 instance=ExtResource("1_g7g4h")]
 unique_name_in_owner = true
-position = Vector2(-44, 262)
+position = Vector2(264, 371)
 
 [node name="Guard" parent="YSort" unique_id=817769064 instance=ExtResource("8_rnaij")]
-position = Vector2(231, 324)
+position = Vector2(376, 258)
 
 [node name="PatrolPoints" type="Node2D" parent="YSort/Guard" unique_id=918005737]
 
 [node name="Point" parent="YSort/Guard/PatrolPoints" unique_id=595391429 instance=ExtResource("8_h3xc6")]
-position = Vector2(-40, 40)
+position = Vector2(9, 27)
 
 [node name="Point2" parent="YSort/Guard/PatrolPoints" unique_id=1952120255 instance=ExtResource("8_h3xc6")]
-position = Vector2(40, 40)
+position = Vector2(67, -29)
 
 [node name="Point3" parent="YSort/Guard/PatrolPoints" unique_id=1689452067 instance=ExtResource("8_h3xc6")]
-position = Vector2(40, -40)
+position = Vector2(25, -58)
 
 [node name="Point4" parent="YSort/Guard/PatrolPoints" unique_id=812832124 instance=ExtResource("8_h3xc6")]
 position = Vector2(-40, -40)
@@ -430,7 +430,6 @@ metadata/_edit_lock_ = true
 position = Vector2(-175, 111)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=104942700]
-visible = false
 navigation_polygon = SubResource("NavigationPolygon_s36qc")
 
 [node name="Door" parent="." unique_id=280872857 instance=ExtResource("10_6qxox")]
