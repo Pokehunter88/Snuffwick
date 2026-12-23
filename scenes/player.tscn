@@ -252,12 +252,15 @@ light_mode = 1
 
 [sub_resource type="Gradient" id="Gradient_bcvot"]
 interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.7240356, 1)
+offsets = PackedFloat32Array(0, 0.6023739, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0.97255844, 0.9699017, 0.9691669, 0.9691669, 0.11, 0.023833336, 0, 0)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_bcvot"]
 cull_mode = 2
 polygon = PackedVector2Array(-4, -20, 4, -20, 12, -10, 12, -4, 8, -2, 8, 0, 12, 4, 10, 20, 2, 20, 2, 14, -2, 14, -2, 20, -10, 20, -12, 4, -8, 0, -8, -2, -12, -4, -12, -10)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fcfvj"]
+blend_mode = 1
 
 [sub_resource type="Gradient" id="Gradient_tuyoq"]
 offsets = PackedFloat32Array(0)
@@ -314,7 +317,7 @@ occluder_light_mask = 9
 
 [node name="DashImage" type="CPUParticles2D" parent="." unique_id=538157984]
 z_index = 1
-material = SubResource("CanvasItemMaterial_6qxox")
+material = SubResource("CanvasItemMaterial_fcfvj")
 emitting = false
 amount = 12
 texture = ExtResource("6_smehm")
@@ -325,7 +328,7 @@ spread = 180.0
 gravity = Vector2(0, 0)
 initial_velocity_max = 10.0
 scale_amount_max = 2.0
-color = Color(1, 1, 1, 0.26666668)
+color = Color(1, 1, 1, 0.7764706)
 color_ramp = SubResource("Gradient_bcvot")
 color_initial_ramp = SubResource("Gradient_tuyoq")
 

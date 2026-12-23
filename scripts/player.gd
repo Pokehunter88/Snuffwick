@@ -123,12 +123,12 @@ func _physics_process(delta: float) -> void:
 		dash_image.global_position = _dash_cast(global_position + dash_position + Vector2(0, 17)) - Vector2(0, 17)
 		
 		if dash_image.global_position.distance_to(global_position) > 10:
-			dash_image.emitting = true
-			
 			if light_manager.check_dash_position(dash_image.global_position):
 				dash_image.color_initial_ramp.set_color(0, Color.RED)
 			else:
 				dash_image.color_initial_ramp.set_color(0, Color.WHITE)
+			
+			dash_image.emitting = true
 			
 			if velocity == Vector2.ZERO:
 				velocity = move_dir
