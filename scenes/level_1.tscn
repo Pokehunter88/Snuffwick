@@ -56,22 +56,20 @@ tile_set = ExtResource("3_2os1m")
 
 [node name="Player" parent="YSort" unique_id=1043669616 instance=ExtResource("6_2aecg")]
 unique_name_in_owner = true
-position = Vector2(527, 199)
-
-[node name="Lights" type="Node2D" parent="YSort" unique_id=1959828532]
-y_sort_enabled = true
-position = Vector2(64, 343)
-scale = Vector2(2, 2)
+position = Vector2(17, 232)
 
 [node name="Torch" parent="YSort" unique_id=634575434 instance=ExtResource("4_fcfvj")]
 position = Vector2(176, 171)
+light_scale = 0.905
 
 [node name="Torch2" parent="YSort" unique_id=1708975658 instance=ExtResource("4_fcfvj")]
 position = Vector2(400, 171)
+light_scale = 1.025
 
 [node name="Torch3" parent="YSort" unique_id=764371233 instance=ExtResource("4_fcfvj")]
 position = Vector2(489, 74)
 texture = ExtResource("6_pa8r4")
+light_scale = 0.655
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=104942700]
 visible = false
