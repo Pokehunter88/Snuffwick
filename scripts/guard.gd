@@ -12,6 +12,7 @@ extends CharacterBody2D
 @onready var main_light = $GuardSprite/StickLantern/Sprite/MainLight
 @onready var purple_light = $GuardSprite/StickLantern/Sprite/MainLight/PurpleLight
 @onready var shadow_light = $GuardSprite/StickLantern/Sprite/MainLight/ShadowLight
+@onready var purple_start_color = purple_light.color
 
 @onready var default_color: Color = $GuardSprite/StickLantern/Sprite/MainLight.color
 
@@ -31,12 +32,14 @@ extends CharacterBody2D
 @export var lose_interest_length: float = 15.0
 
 @export var alert_color: Color = Color.RED
-@export var shadow_energy: float = 2.0
+@export var shadow_energy_start: float = 1.0
 @export var shadow_energy_speed: float = 8.0
 
 @export var hit_range: float = 60.0
 
 @export var particle_scene: PackedScene
+
+var shadow_energy: float = shadow_energy_start
 
 var is_vulnerable := true
 
@@ -70,6 +73,9 @@ var can_alert_move := false
 var target := global_position
 
 var markers: Array[Vector2] = []
+
+var pulse_time: float = 0.0
+var base_energy: float = shadow_energy_start
 
 func _ready() -> void:
 	state_sprite.play("none")
@@ -155,8 +161,18 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_turn_animation()
 	
-	purple_light.energy = lerp(purple_light.energy, shadow_energy, delta * shadow_energy_speed)
+	base_energy = lerp(base_energy, shadow_energy, 1.0 - exp(-shadow_energy_speed * delta))
+
+	var pulse := 0.0
+	if shadow_energy > 0.0:
+		pulse_time += delta
+		pulse = sin(pulse_time * 6.0) * 0.05 + 0.05
+
+	purple_light.energy = base_energy - pulse
 	shadow_light.energy = purple_light.energy
+	
+	purple_light.color = purple_start_color + Color(0, ((sin((pulse_time + PI / 2) * 6) * 0.5) + 0.4), 0)
+	shadow_light.color = purple_light.color
 	
 	var old_player_in_sight = player_in_sight
 	_look_for_player()
@@ -251,7 +267,10 @@ func change_state(new_state: State):
 		state_sprite.play("none")
 		_stop_animation()
 	if new_state != State.ALERT and new_state != State.RECOVERING:
-		shadow_energy = 2.0
+		if shadow_energy == 0.0:
+			pulse_time = 0.0
+		
+		shadow_energy = shadow_energy_start
 		if !is_vulnerable:
 			get_tree().create_timer(1).timeout.connect(func(): is_vulnerable = true)
 	
