@@ -148,7 +148,7 @@ color = Color(0.28627452, 0.5294118, 1, 1)
 shadow_item_cull_mask = 23
 is_object = false
 can_disable = false
-angle = 45.0
+angle = 90.0
 
 [node name="ObjectLight" parent="MainLight" index="0" unique_id=1933508581]
 shadow_item_cull_mask = 16

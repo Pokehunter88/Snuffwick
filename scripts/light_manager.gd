@@ -54,9 +54,10 @@ func _process(_delta: float) -> void:
 		var angle_allowed = true
 		
 		if light_source.angle != 0:
-			var angle = light_source.global_position.angle_to_point(result.position) - light_source.global_rotation
+			var angle = rad_to_deg(angle_difference(light_source.global_position.angle_to_point(result.position), light_source.global_rotation + PI / 2))
+			var angle_radius = light_source.angle / 2
 			
-			if angle > PI - deg_to_rad(light_source.angle) or angle < deg_to_rad(light_source.angle):
+			if angle <  -angle_radius or angle > angle_radius:
 				angle_allowed = false
 		
 		if result and angle_allowed:

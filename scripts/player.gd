@@ -220,7 +220,6 @@ func _dash_cast(end: Vector2):
 	var result = space_state.intersect_ray(query)
 	
 	if result:
-		print(result.collider.name)
 		return result.position - (origin.direction_to(result.position) * 12.0)
 	else:
 		return end

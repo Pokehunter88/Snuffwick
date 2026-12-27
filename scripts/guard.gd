@@ -13,6 +13,8 @@ extends CharacterBody2D
 @onready var purple_light = $GuardSprite/StickLantern/Sprite/MainLight/PurpleLight
 @onready var shadow_light = $GuardSprite/StickLantern/Sprite/MainLight/ShadowLight
 @onready var purple_start_color = purple_light.color
+@onready var angle_occluder = $GuardSprite/StickLantern/Sprite/MainLight/AngleOccluder
+@onready var start_light_angle = main_light.angle
 
 @onready var default_color: Color = $GuardSprite/StickLantern/Sprite/MainLight.color
 
@@ -20,7 +22,7 @@ extends CharacterBody2D
 @onready var nav_agent: NavigationAgent2D = $Offset/NavigationAgent2D
 @onready var patrol_points: Node2D = $PatrolPoints
 
-@export var chase_speed: float = 100.0
+@export var chase_speed: float = 120.0
 @export var speed: float = 60.0
 @export var deaccelertion: float = 1500.0
 
@@ -38,6 +40,9 @@ extends CharacterBody2D
 @export var hit_range: float = 60.0
 
 @export var particle_scene: PackedScene
+
+@export var angle_occluder_turn_speed: float = 7.0
+@export var alert_flare_speed: float = 10.0
 
 var shadow_energy: float = shadow_energy_start
 
@@ -76,6 +81,11 @@ var markers: Array[Vector2] = []
 
 var pulse_time: float = 0.0
 var base_energy: float = shadow_energy_start
+
+var angle_occluder_rotation: float = 0.0
+var start_angle: float = 0.0
+var angle_time: float = 0.0
+var target_occluder_height: float = 1.0
 
 func _ready() -> void:
 	state_sprite.play("none")
@@ -174,6 +184,15 @@ func _physics_process(delta: float) -> void:
 	purple_light.color = purple_start_color + Color(0, ((sin((pulse_time + PI / 2) * 6) * 0.5) + 0.4), 0)
 	shadow_light.color = purple_light.color
 	
+	if angle_time > 0.0:
+		angle_time -= delta
+	
+	main_light.rotation = lerp_angle(deg_to_rad(angle_occluder_rotation), start_angle, angle_time)
+	
+	angle_occluder.scale.y = lerp(angle_occluder.scale.y, target_occluder_height, delta * alert_flare_speed)
+	
+	main_light.angle = start_light_angle * (2 - angle_occluder.scale.y)
+	
 	var old_player_in_sight = player_in_sight
 	_look_for_player()
 	
@@ -248,6 +267,8 @@ func change_state(new_state: State):
 	elif new_state == State.ALERT:
 		state_sprite.play("alert")
 		
+		target_occluder_height = 0.4
+		
 		main_light.color = default_color.lerp(Color.RED, 0.5)
 		main_light.get_child(0).color = main_light.color
 		
@@ -267,6 +288,8 @@ func change_state(new_state: State):
 		state_sprite.play("none")
 		_stop_animation()
 	if new_state != State.ALERT and new_state != State.RECOVERING:
+		target_occluder_height = 1.0
+		
 		if shadow_energy == 0.0:
 			pulse_time = 0.0
 		
@@ -283,16 +306,24 @@ func change_state(new_state: State):
 
 func _turn_animation():
 	if velocity != Vector2.ZERO:
+		var previous_angle = angle_occluder_rotation
 		if abs(velocity.x) >= abs(velocity.y):
 			if velocity.x > 0:
 				sprite.play("right_walk")
+				angle_occluder_rotation = -89
 			else:
 				sprite.play("left_walk")
+				angle_occluder_rotation = 89
 		else:
 			if velocity.y > 0:
 				sprite.play("down_walk")
+				angle_occluder_rotation = 0
 			else:
 				sprite.play("up_walk")
+				angle_occluder_rotation = 180
+		if previous_angle != angle_occluder_rotation:
+			angle_time = 0.3
+			start_angle = main_light.rotation
 
 func _look_for_player():
 	var origin = global_position
@@ -367,7 +398,8 @@ func die():
 		sprite.play("right_dead")
 	
 	$GuardLightHitbox/GuardCollider.disabled = true
-	$GuardLightHitbox/DeadShape.disabled = false
+	$FeetCollider.disabled = true
+	$GuardSprite/LightOccluder2D.visible = false
 
 func _draw() -> void:
 	if player.light_manager.show_debug_lines and not dead:
