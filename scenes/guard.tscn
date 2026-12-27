@@ -599,6 +599,7 @@ texture_scale = 4.0
 
 [node name="AngleOccluder" type="LightOccluder2D" parent="GuardSprite/StickLantern/Sprite/MainLight" unique_id=904167742]
 occluder = SubResource("OccluderPolygon2D_vd6r2")
+occluder_light_mask = 9
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GuardSprite/StickLantern" unique_id=782775368]
 visible = false

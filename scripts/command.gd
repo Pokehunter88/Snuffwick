@@ -4,5 +4,6 @@ func _ready() -> void:
 	Global.Command = self
 
 func _process(_delta: float) -> void:
-	$Control/Label.text = Global.GuardState
+	$Control/Level.text = "Level: " + str(SceneManager.current_level)
 	$Control/Health.text = Global.Health
+	$Control/Label.text = Global.GuardState

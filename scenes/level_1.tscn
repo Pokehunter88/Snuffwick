@@ -10,8 +10,8 @@
 [sub_resource type="QuadMesh" id="QuadMesh_hss5h"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_s36qc"]
-vertices = PackedVector2Array(334, 178, 494, 178, 494, 366, 334, 366, 334, 462, -14, 462, -14, 366, -14, 178, -174, 366, -174, 178, 334, 114, -14, 114)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 4, 5, 6), PackedInt32Array(0, 3, 6, 7), PackedInt32Array(6, 8, 9, 7), PackedInt32Array(10, 0, 7, 11)])
+vertices = PackedVector2Array(558, 270, 434, 270, 434, 230, 498, 210, 428, 230, 428, 212, 372, 212, 372, 230, 366, 230, 18, 210, 366, 270, 18, 270, 498, 18, 558, 18)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(2, 4, 5, 3), PackedInt32Array(6, 7, 8, 9), PackedInt32Array(8, 10, 11, 9), PackedInt32Array(3, 12, 13, 0), PackedInt32Array(9, 3, 5, 6)])
 source_geometry_mode = 1
 source_geometry_group_name = &"navigation"
 agent_radius = 18.0
@@ -46,7 +46,7 @@ speed = 8.0
 [node name="YSort" type="Node2D" parent="." unique_id=608745610]
 y_sort_enabled = true
 
-[node name="TileMapWalls" type="TileMapLayer" parent="YSort" unique_id=2013314474]
+[node name="TileMapWalls" type="TileMapLayer" parent="YSort" unique_id=2013314474 groups=["navigation"]]
 self_modulate = Color(0.6408, 0.6672, 0.72, 1)
 light_mask = 26
 y_sort_enabled = true
@@ -77,3 +77,4 @@ navigation_polygon = SubResource("NavigationPolygon_s36qc")
 
 [node name="Door" parent="." unique_id=280872857 instance=ExtResource("6_fcfvj")]
 position = Vector2(528, -2)
+scene = "level_2"
