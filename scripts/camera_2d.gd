@@ -6,7 +6,8 @@ extends Camera2D
 var last_position := Vector2.ZERO
 
 func _ready() -> void:
-	global_position = player.global_position
+	#global_position = player.global_position
+	pass
 
 func _process(_delta: float) -> void:
 	offset.x = Global.ScreenShake * randf_range(-1,1) * 3

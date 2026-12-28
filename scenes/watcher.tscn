@@ -118,8 +118,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_s36qc"]
-polygon = PackedVector2Array(-1, 1, 0, -1, 1, 1, 0, -1)
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_y5rbt"]
+polygon = PackedVector2Array(-0.5, 0.5, -0.25, -0.25, 0, -0.25, 0.25, -0.25, 0.5, 0.5, 0, -0.08333331)
 
 [node name="Watcher" type="Sprite2D" unique_id=2031091467]
 y_sort_enabled = true
@@ -128,6 +128,7 @@ texture = ExtResource("1_y5rbt")
 region_enabled = true
 region_rect = Rect2(0, 0, 15, 15)
 script = ExtResource("2_fyf0u")
+suspicious_color = Color(0.69, 0.55200005, 0, 1)
 alert_distance = 350.0
 
 [node name="Pupil" type="AnimatedSprite2D" parent="." unique_id=1671212565]
@@ -156,7 +157,7 @@ shadow_item_cull_mask = 16
 [node name="LightOccluder2D" type="LightOccluder2D" parent="MainLight" unique_id=1018245871]
 show_behind_parent = true
 scale = Vector2(2, 2)
-occluder = SubResource("OccluderPolygon2D_s36qc")
+occluder = SubResource("OccluderPolygon2D_y5rbt")
 occluder_light_mask = 16
 
 [editable path="MainLight"]

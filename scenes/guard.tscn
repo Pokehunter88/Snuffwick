@@ -538,7 +538,7 @@ y_sort_enabled = true
 material = SubResource("ShaderMaterial_c4sgu")
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_bcvot")
-animation = &"right_walk"
+animation = &"down_walk"
 script = ExtResource("3_gn8tx")
 simplification_epsilon = 0.0
 

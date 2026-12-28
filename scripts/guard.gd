@@ -98,6 +98,8 @@ func _ready() -> void:
 		if child is Marker2D:
 			markers.append(child.global_position)
 	patrol_points.queue_free()
+	
+	sprite.play("down_walk")
 
 func _physics_process(delta: float) -> void:
 	if !is_instance_valid(player) or dead:
@@ -116,21 +118,25 @@ func _physics_process(delta: float) -> void:
 			target = markers[marker_index]
 		
 			if global_position.distance_to(markers[marker_index]) < marker_change_distance:
-				marker_index += 1
-				if marker_index == markers.size():
-					marker_index = 0
+				if markers.size() > 1:
+					marker_index += 1
+					if marker_index == markers.size():
+						marker_index = 0
+				else:
+					var previous_velocity = velocity
+					velocity = Vector2.DOWN
+					_turn_animation()
+					velocity = previous_velocity
 	elif state == State.SUSPICIOUS:
 		if suspicious_state == SuspiciousState.WAITING:
 			if !player_in_sight:
 				suspicious_state = SuspiciousState.MOVING
-				_start_animation()
 		else:
 			if suspicious_state == SuspiciousState.MOVING:
 				target = last_seen_player
 				if global_position.distance_to(last_seen_player) < 10:
 					suspicious_state = SuspiciousState.LOOKING
 					suspicious_linger_time = suspicious_linger_length
-					_stop_animation()
 			if player_in_sight:
 				change_state(State.SUSPICIOUS)
 	elif state == State.ALERT and can_alert_move:
@@ -171,6 +177,11 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_turn_animation()
 	
+	if velocity == Vector2.ZERO:
+		_stop_animation()
+	else:
+		_start_animation()
+	
 	base_energy = lerp(base_energy, shadow_energy, 1.0 - exp(-shadow_energy_speed * delta))
 
 	var pulse := 0.0
@@ -208,7 +219,6 @@ func _physics_process(delta: float) -> void:
 			Global.ScreenShake = 1.5
 			Global.ScreenShakeSpeed = 14
 			can_alert_move = true 
-			_start_animation()
 		
 		if player_in_sight:
 			suspicious_time -= delta
@@ -252,7 +262,6 @@ func change_state(new_state: State):
 	if new_state == State.PATROL:
 		state_sprite.play("none")
 		shader.set_shader_parameter("amount", 0.0)
-		_start_animation()
 	elif new_state == State.SUSPICIOUS:
 		state_sprite.play("suspicious")
 		if state != State.SUSPICIOUS:
@@ -261,7 +270,6 @@ func change_state(new_state: State):
 		
 		velocity = player.global_position - global_position
 		_turn_animation()
-		_stop_animation()
 		velocity = Vector2.ZERO
 		shader.set_shader_parameter("amount", 0.0)
 	elif new_state == State.ALERT:
@@ -274,11 +282,9 @@ func change_state(new_state: State):
 		
 		shader.set_shader_parameter("amount", 1.0)
 		
-		_stop_animation()
 		can_alert_move = false 
 		get_tree().create_timer(0.5).timeout.connect(func(): 
 			can_alert_move = true 
-			_start_animation()
 			)
 			
 		shadow_energy = 0.0
@@ -286,7 +292,6 @@ func change_state(new_state: State):
 		alert_time = 0.0
 	elif new_state == State.RECOVERING:
 		state_sprite.play("none")
-		_stop_animation()
 	if new_state != State.ALERT and new_state != State.RECOVERING:
 		target_occluder_height = 1.0
 		

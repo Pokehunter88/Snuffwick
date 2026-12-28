@@ -16,7 +16,7 @@ source_geometry_mode = 1
 source_geometry_group_name = &"navigation"
 agent_radius = 18.0
 
-[node name="Level1" type="Node2D" unique_id=1878217991]
+[node name="Level2" type="Node2D" unique_id=1878217991]
 
 [node name="Background" type="MeshInstance2D" parent="." unique_id=690905591]
 modulate = Color(0.29803923, 0.30980393, 0.34509805, 1)

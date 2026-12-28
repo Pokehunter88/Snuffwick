@@ -96,7 +96,6 @@ func check_dash_position(dash_position: Vector2):
 		var distance = origin.distance_to(end)
 		
 		if distance > light_source.radius or !light_source.enabled or !light_source.is_visible_in_tree():
-			light_source.in_light = false
 			continue
 		
 		if distance < interact_distance:
@@ -113,9 +112,10 @@ func check_dash_position(dash_position: Vector2):
 		var angle_allowed = true
 		
 		if result and light_source.angle != 0:
-			var angle = light_source.global_position.angle_to_point(result.position) - light_source.global_rotation
+			var angle = rad_to_deg(angle_difference(light_source.global_position.angle_to_point(result.position), light_source.global_rotation + PI / 2))
+			var angle_radius = light_source.angle / 2
 			
-			if angle > PI - deg_to_rad(light_source.angle) or angle < deg_to_rad(light_source.angle):
+			if angle <  -angle_radius or angle > angle_radius:
 				angle_allowed = false
 		
 		if result and angle_allowed:
