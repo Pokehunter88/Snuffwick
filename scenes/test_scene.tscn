@@ -354,9 +354,14 @@ scale = Vector2(576.80524, 314.8416)
 color = Color(0.31919998, 0.34272, 0.42, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=868219299 node_paths=PackedStringArray("player")]
+position = Vector2(264, 332)
+limit_left = -224
+limit_top = 0
+limit_right = 544
+limit_bottom = 512
+limit_smoothed = true
 script = ExtResource("2_j8ivh")
 player = NodePath("../YSort/Player")
-speed = 8.0
 
 [node name="Boxes" type="Node2D" parent="." unique_id=1435693235]
 position = Vector2(0, 1000)
@@ -435,4 +440,3 @@ navigation_polygon = SubResource("NavigationPolygon_s36qc")
 
 [node name="Door" parent="." unique_id=280872857 instance=ExtResource("10_6qxox")]
 position = Vector2(-80, 158)
-scene = "level_1"

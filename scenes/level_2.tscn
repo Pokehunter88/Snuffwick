@@ -39,9 +39,14 @@ scale = Vector2(576.80524, 314.8416)
 color = Color(0.31919998, 0.34272, 0.42, 1)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=868219299 node_paths=PackedStringArray("player")]
+position = Vector2(288, 140)
+limit_left = -32
+limit_top = -96
+limit_right = 704
+limit_bottom = 320
+limit_smoothed = true
 script = ExtResource("2_y0kc7")
 player = NodePath("../YSort/Player")
-speed = 8.0
 
 [node name="YSort" type="Node2D" parent="." unique_id=608745610]
 y_sort_enabled = true
