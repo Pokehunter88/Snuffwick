@@ -231,8 +231,12 @@ func _physics_process(delta: float) -> void:
 			facing_away = true
 		elif sprite.animation.contains("right") and player.global_position.x < global_position.x:
 			facing_away = true
+		elif sprite.animation.contains("down") and player.global_position.y < global_position.y:
+			facing_away = true
+		elif sprite.animation.contains("up") and player.global_position.y > global_position.y:
+			facing_away = true
 		
-		if player_in_sight and !old_player_in_sight and suspicious_linger_time <= 0 and !facing_away:
+		if player_in_sight and state == State.PATROL and suspicious_linger_time <= 0 and !facing_away:
 			change_state(State.SUSPICIOUS)
 	elif state == State.SUSPICIOUS:
 		if looking_for_player and player_in_line_of_sight:
@@ -365,7 +369,7 @@ func _look_for_player():
 	var space_state = get_world_2d().direct_space_state
 	
 	var query = PhysicsRayQueryParameters2D.create(origin, end)
-	query.collision_mask = 0xFFFFFFFF ^ (1 << 2)
+	query.collision_mask = 0xFFFFFFFF ^ (1 << 2) ^ (1 << 3)
 	
 	var result = space_state.intersect_ray(query)
 	
@@ -444,6 +448,9 @@ func _draw() -> void:
 
 func _on_main_light_disabled() -> void:
 	lantern_shader.set_shader_parameter("off", true)
+
+func _on_main_light_light_enabled() -> void:
+	lantern_shader.set_shader_parameter("off", false)
 
 func _on_timer_timeout() -> void:
 	if target:

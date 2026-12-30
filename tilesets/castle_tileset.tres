@@ -8,6 +8,9 @@ tile_data = PackedInt32Array(0, 196608, 2, 65536, 196608, 3, 131072, 196608, 4)
 [sub_resource type="TileMapPattern" id="TileMapPattern_pwiyb"]
 tile_data = PackedInt32Array(0, 196608, 5, 65536, 196608, 6)
 
+[sub_resource type="TileMapPattern" id="TileMapPattern_vi82d"]
+tile_data = PackedInt32Array(0, 262144, 5, 65536, 262144, 6, 1, 327680, 5, 65537, 327680, 6)
+
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ywa1m"]
 polygon = PackedVector2Array(8, -2, -3, -2, -3, 8, -8, 8, -8, -2, -8, -8, 8, -8)
 
@@ -315,6 +318,10 @@ texture = ExtResource("1_s7jpr")
 3:5/0/physics_layer_1/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 3:6/0 = 0
 3:6/0/physics_layer_1/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:5/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+5:5/0 = 0
 
 [resource]
 occlusion_layer_0/light_mask = 1
@@ -331,3 +338,4 @@ navigation_layer_0/layers = 1
 sources/0 = SubResource("TileSetAtlasSource_pwiyb")
 pattern_0 = SubResource("TileMapPattern_s7jpr")
 pattern_1 = SubResource("TileMapPattern_pwiyb")
+pattern_2 = SubResource("TileMapPattern_vi82d")

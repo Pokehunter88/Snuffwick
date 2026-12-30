@@ -1,6 +1,7 @@
 extends PointLight2D
 class_name Light
 signal disabled
+signal light_enabled
 
 @onready var shader: ShaderMaterial = null
 
@@ -22,6 +23,7 @@ func enable():
 	$ObjectLight.enabled = true
 	if is_object:
 		get_parent().frame = 0
+	light_enabled.emit()
 
 func disable():
 	if can_disable:
@@ -31,6 +33,6 @@ func disable():
 			if get_parent().hframes > 1:
 				get_parent().frame = 1
 			
-			Events.torch_snuffed.emit(self)
+		Events.torch_snuffed.emit(self)
 		
 		disabled.emit()

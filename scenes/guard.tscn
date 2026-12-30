@@ -636,4 +636,5 @@ radius = 35.25
 [connection signal="animation_changed" from="GuardSprite" to="GuardSprite" method="_on_animation_changed"]
 [connection signal="frame_changed" from="GuardSprite" to="GuardSprite" method="_on_frame_changed"]
 [connection signal="disabled" from="GuardSprite/StickLantern/Sprite/MainLight" to="." method="_on_main_light_disabled"]
+[connection signal="light_enabled" from="GuardSprite/StickLantern/Sprite/MainLight" to="." method="_on_main_light_light_enabled"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
