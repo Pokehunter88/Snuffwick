@@ -291,112 +291,109 @@ shader = ExtResource("6_rmy4q")
 shader_parameter/mix_color = Color(0.08235294, 0.07450981, 0.16078432, 1)
 shader_parameter/amount = 0.8850000420375
 shader_parameter/off = false
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gn8tx"]
-atlas = ExtResource("5_gn8tx")
-region = Rect2(38, 0, 38, 48)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5dfqo"]
-atlas = ExtResource("5_gn8tx")
-region = Rect2(76, 0, 38, 48)
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 0
+shader_parameter/thickness = 1.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vuaq3"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(114, 0, 38, 48)
+region = Rect2(40, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_00o3k"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(152, 0, 38, 48)
+region = Rect2(80, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_su24k"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(190, 0, 38, 48)
+region = Rect2(120, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1axas"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(228, 0, 38, 48)
+region = Rect2(160, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_snqa8"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(266, 0, 38, 48)
+region = Rect2(200, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e3yqu"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(304, 0, 38, 48)
+region = Rect2(240, 0, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjrcl"]
+atlas = ExtResource("5_gn8tx")
+region = Rect2(280, 0, 40, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2h3s"]
+atlas = ExtResource("5_gn8tx")
+region = Rect2(320, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3drdm"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(912, 0, 38, 48)
+region = Rect2(960, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xx4ti"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(950, 0, 38, 48)
+region = Rect2(1000, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fpgbb"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(988, 0, 38, 48)
+region = Rect2(1040, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_okmjq"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(1026, 0, 38, 48)
+region = Rect2(1080, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qbotl"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(722, 0, 38, 48)
+region = Rect2(760, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p1bsf"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(760, 0, 38, 48)
+region = Rect2(800, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ab4qu"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(798, 0, 38, 48)
+region = Rect2(840, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bbp1c"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(836, 0, 38, 48)
+region = Rect2(880, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hmryl"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(380, 0, 38, 48)
+region = Rect2(400, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_50km4"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(418, 0, 38, 48)
+region = Rect2(440, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8oc7d"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(456, 0, 38, 48)
+region = Rect2(480, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2s5c3"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(494, 0, 38, 48)
+region = Rect2(520, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c2m1v"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(532, 0, 38, 48)
+region = Rect2(560, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mssjh"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(570, 0, 38, 48)
+region = Rect2(600, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4ei43"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(608, 0, 38, 48)
+region = Rect2(640, 0, 40, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l56xw"]
 atlas = ExtResource("5_gn8tx")
-region = Rect2(646, 0, 38, 48)
+region = Rect2(680, 0, 40, 50)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hss5h"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gn8tx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5dfqo")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vuaq3")
 }, {
@@ -414,6 +411,12 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_e3yqu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jjrcl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2h3s")
 }],
 "loop": 1,
 "name": &"down_walk",

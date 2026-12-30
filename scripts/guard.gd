@@ -413,7 +413,7 @@ func die():
 	fx.restart()
 	fx.finished.connect(fx.queue_free)
 	
-	lantern_body.reparent(get_tree().current_scene)
+	lantern_body.reparent(get_parent())
 	lantern_body.detach(player)
 	
 	main_light.can_disable = true

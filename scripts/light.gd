@@ -2,6 +2,8 @@ extends PointLight2D
 class_name Light
 signal disabled
 
+@onready var shader: ShaderMaterial = null
+
 @export var radius: float = 120.0
 @export var alert_radius: float = 80.0
 @export var is_object: bool = true
@@ -12,6 +14,8 @@ var in_light := false
 
 func _ready() -> void:
 	$ObjectLight.color = color
+	
+	shader = get_parent().material as ShaderMaterial
 
 func enable():
 	enabled = true

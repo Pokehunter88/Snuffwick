@@ -6,7 +6,7 @@ signal player_in_dark
 
 @onready var light_sources := get_tree().get_nodes_in_group("light_sources")
 
-@export var interact_distance: float = 30.0
+@export var interact_distance: float = 40.0
 
 var show_debug_lines := false
 
@@ -41,6 +41,11 @@ func _process(_delta: float) -> void:
 		
 		if distance < interact_distance:
 			_check_interact(light_source)
+			if light_source.shader != null and light_source.can_disable and light_source.enabled:
+				light_source.shader.set_shader_parameter("type", 1)
+		else:
+			if light_source.shader != null and light_source.can_disable:
+				light_source.shader.set_shader_parameter("type", 0)
 		
 		var space_state = get_world_2d().direct_space_state
 		ray_start.append(origin)
@@ -98,9 +103,6 @@ func check_dash_position(dash_position: Vector2):
 		if distance > light_source.radius or !light_source.enabled or !light_source.is_visible_in_tree():
 			continue
 		
-		if distance < interact_distance:
-			_check_interact(light_source)
-		
 		var space_state = get_world_2d().direct_space_state
 		
 		var query = PhysicsRayQueryParameters2D.create(origin, end)
@@ -126,6 +128,7 @@ func check_dash_position(dash_position: Vector2):
 func _check_interact(light_source: PointLight2D):
 	if Input.is_action_just_pressed("interact"):
 		light_source.disable()
+		light_source.shader.set_shader_parameter("type", 0)
 
 func _draw() -> void:
 	if show_debug_lines:

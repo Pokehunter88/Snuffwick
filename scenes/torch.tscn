@@ -1,19 +1,29 @@
 [gd_scene format=3 uid="uid://bll8bd6i637fh"]
 
 [ext_resource type="Texture2D" uid="uid://dhfxh153cbax6" path="res://textures/torch.png" id="1_my26j"]
+[ext_resource type="Shader" uid="uid://c5o2ouon0ugac" path="res://shaders/torch.gdshader" id="1_r3k50"]
 [ext_resource type="PackedScene" uid="uid://c10jfkyblblf5" path="res://scenes/main_light.tscn" id="2_o2tjn"]
 [ext_resource type="Script" uid="uid://t4t6q60swbel" path="res://scripts/torch.gd" id="2_r3k50"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i2sim"]
+resource_local_to_scene = true
+shader = ExtResource("1_r3k50")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 0
+shader_parameter/thickness = 1.0
+
 [node name="Torch" type="Sprite2D" unique_id=634575434]
 y_sort_enabled = true
+material = SubResource("ShaderMaterial_i2sim")
 scale = Vector2(2, 2)
 texture = ExtResource("1_my26j")
 hframes = 2
-region_enabled = true
-region_rect = Rect2(0, 0, 18, 18)
+region_rect = Rect2(0, 0, 22, 20)
 script = ExtResource("2_r3k50")
 light_scale = 0.7
 
 [node name="MainLight" parent="." unique_id=132259717 instance=ExtResource("2_o2tjn")]
 position = Vector2(0, -3.5)
 scale = Vector2(0.35, 0.35)
+radius = 84.0
+alert_radius = 56.0
