@@ -37,7 +37,7 @@ extends CharacterBody2D
 @export var shadow_energy_start: float = 1.0
 @export var shadow_energy_speed: float = 8.0
 
-@export var hit_range: float = 60.0
+@export var hit_range: float = 30.0
 
 @export var particle_scene: PackedScene
 
@@ -87,6 +87,11 @@ var start_angle: float = 0.0
 var angle_time: float = 0.0
 var target_occluder_height: float = 1.0
 
+var lighting_torch := false
+var torch_target := Vector2.ZERO
+var torch: Light
+var light_time: float = 0.0
+
 func _ready() -> void:
 	state_sprite.play("none")
 	shader.set_shader_parameter("amount", 0.0)
@@ -99,14 +104,21 @@ func _ready() -> void:
 			markers.append(child.global_position)
 	patrol_points.queue_free()
 	
-	sprite.play("down_walk")
+	Events.torch_snuffed.connect(_on_torch_snuffed)
+	
+	velocity = Vector2.LEFT * 100
+	_turn_animation()
+	velocity = Vector2.ZERO
+	
+	sprite.time = 0.01
+	angle_time = 0.0
 
 func _physics_process(delta: float) -> void:
 	if !is_instance_valid(player) or dead:
 		_stop_animation()
 		return
 	
-	Global.GuardState = str(nav_agent.is_navigation_finished())
+	Global.GuardState = str(State.find_key(state))
 	
 	$Marker.global_position = nav_agent.target_position
 	$Marker2.global_position = target
@@ -114,19 +126,24 @@ func _physics_process(delta: float) -> void:
 	target = global_position
 	
 	if state == State.PATROL:
-		if markers.size() != 0:
-			target = markers[marker_index]
-		
-			if global_position.distance_to(markers[marker_index]) < marker_change_distance:
-				if markers.size() > 1:
-					marker_index += 1
-					if marker_index == markers.size():
-						marker_index = 0
-				else:
-					var previous_velocity = velocity
-					velocity = Vector2.DOWN
-					_turn_animation()
-					velocity = previous_velocity
+		if lighting_torch:
+			target = torch_target
+			if global_position.distance_to(torch_target) < marker_change_distance:
+				light_time -= delta
+				if light_time < 0.0:
+					torch.enable()
+					lighting_torch = false
+			else:
+				light_time = 0.5
+		else:
+			if markers.size() != 0:
+				target = markers[marker_index]
+			
+				if global_position.distance_to(markers[marker_index]) < marker_change_distance:
+					if markers.size() > 1:
+						marker_index += 1
+						if marker_index == markers.size():
+							marker_index = 0
 	elif state == State.SUSPICIOUS:
 		if suspicious_state == SuspiciousState.WAITING:
 			if !player_in_sight:
@@ -208,10 +225,15 @@ func _physics_process(delta: float) -> void:
 	_look_for_player()
 	
 	if state == State.PATROL:
-		if player_in_sight:
-			if !old_player_in_sight:
-				if suspicious_linger_time <= 0:
-					change_state(State.SUSPICIOUS)
+		var facing_away = false
+		
+		if sprite.animation.contains("left") and player.global_position.x > global_position.x:
+			facing_away = true
+		elif sprite.animation.contains("right") and player.global_position.x < global_position.x:
+			facing_away = true
+		
+		if player_in_sight and !old_player_in_sight and suspicious_linger_time <= 0 and !facing_away:
+			change_state(State.SUSPICIOUS)
 	elif state == State.SUSPICIOUS:
 		if looking_for_player and player_in_line_of_sight:
 			change_state(State.ALERT)
@@ -240,6 +262,11 @@ func _physics_process(delta: float) -> void:
 		last_seen_player = player.global_position
 	elif state == State.ALERT and player_in_line_of_sight:
 		last_seen_player = player.global_position
+
+func _on_torch_snuffed(light: Light):
+	lighting_torch = true
+	torch_target = light.global_position + Vector2(0, 40)
+	torch = light
 
 func _start_animation():
 	sprite.speed_scale = 1.0
@@ -357,9 +384,9 @@ func _look_for_player():
 	else:
 		player_in_line_of_sight = false
 		
-	if is_colliding and player.in_light and main_light.in_light:
+	if is_colliding and player.in_light:
 		player_in_sight = true
-		if player.light_manager.in_alert_light and state != State.ALERT and state != State.RECOVERING:
+		if player.light_manager.in_alert_light and state != State.ALERT and state != State.RECOVERING and main_light.in_light:
 			change_state(State.ALERT)
 	else:
 		player_in_sight = false

@@ -34,6 +34,12 @@ func previous_level() -> void:
 	
 	change_scene(levels[current_level])
 
+func reload_level() -> void:
+	if is_transitioning:
+		return
+	
+	change_scene(levels[current_level])
+
 func change_scene(scene_name: String, fade_duration: float = 0.4) -> void:
 	if is_transitioning:
 		return

@@ -20,7 +20,7 @@ class_name Player
 @export var stagger_length: float = 0.5
 @export var after_image_fade_speed: float = 1.0
 
-@export var health: int = 3
+@export var health: int = 1
 
 @export var iframe_length: float = 1.5
 
@@ -86,13 +86,14 @@ func take_damage(amount: int):
 	shader.set_shader_parameter("alpha_amount", 0.5)
 	if health <= 0:
 		queue_free()
-		get_tree().create_timer(1).timeout.connect(get_tree().reload_current_scene)
+		get_tree().create_timer(1).timeout.connect(SceneManager.reload_level)
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("quit"):
 		get_tree().quit()
 	if Input.is_action_just_pressed("restart"):
-		get_tree().reload_current_scene()
+		#get_tree().reload_current_scene()
+		SceneManager.reload_level()
 	if Input.is_action_just_pressed("previous_level"):
 		SceneManager.previous_level()
 	if Input.is_action_just_pressed("next_level"):

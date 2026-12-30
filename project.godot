@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Global="*uid://qkhg0sj4q4o7"
 SceneManager="*uid://0sqok4gvyj3w"
+Events="*uid://btupwbd5m5kv0"
 
 [display]
 

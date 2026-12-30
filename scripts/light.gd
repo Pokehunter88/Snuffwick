@@ -26,5 +26,7 @@ func disable():
 		if is_object:
 			if get_parent().hframes > 1:
 				get_parent().frame = 1
+			
+			Events.torch_snuffed.emit(self)
 		
 		disabled.emit()
