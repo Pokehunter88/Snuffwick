@@ -7,6 +7,7 @@ signal player_in_dark
 @onready var light_sources := get_tree().get_nodes_in_group("light_sources")
 
 @export var interact_distance: float = 40.0
+@export var light_close_distance: float = 8.0
 
 var show_debug_lines := false
 
@@ -65,7 +66,7 @@ func _process(_delta: float) -> void:
 			if angle <  -angle_radius or angle > angle_radius:
 				angle_allowed = false
 		
-		if result and angle_allowed:
+		if (result and angle_allowed) or distance < light_close_distance:
 			ray_end.append(result.position)
 			currently_in_light = currently_in_light or (result.collider.name == "LightHitbox"  or result.collider.name == "Player")
 			#lights.append(light_source)
@@ -128,7 +129,8 @@ func check_dash_position(dash_position: Vector2):
 func _check_interact(light_source: PointLight2D):
 	if Input.is_action_just_pressed("interact"):
 		light_source.disable()
-		light_source.shader.set_shader_parameter("type", 0)
+		if light_source.shader != null and light_source.can_disable:
+			light_source.shader.set_shader_parameter("type", 0)
 
 func _draw() -> void:
 	if show_debug_lines:

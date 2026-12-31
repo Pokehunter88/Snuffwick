@@ -6,6 +6,6 @@
 [node name="SceneManager" type="Node2D" unique_id=1397040720]
 script = ExtResource("1_we8k5")
 levels = Array[String](["test_scene", "level_1", "level_2", "level_3", "level_4", "level_5"])
-current_level = 5
+current_level = 3
 
 [node name="Command" parent="." unique_id=238683265 instance=ExtResource("2_65mdo")]

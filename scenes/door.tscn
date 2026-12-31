@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b0k0rtf28odh7"]
 
 [ext_resource type="Script" uid="uid://xeqe08jmly20" path="res://scripts/door.gd" id="1_hpvv5"]
+[ext_resource type="Texture2D" uid="uid://byhbhrblacon5" path="res://textures/castle_tileset.png" id="2_uvdjg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bcvot"]
 size = Vector2(16, 12)
@@ -11,7 +12,15 @@ collision_mask = 2
 script = ExtResource("1_hpvv5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=517595575]
-position = Vector2(0, 6)
+position = Vector2(0, 36)
 shape = SubResource("RectangleShape2D_bcvot")
+
+[node name="DoorSprite" type="Sprite2D" parent="." unique_id=452015067]
+show_behind_parent = true
+scale = Vector2(2, 2)
+texture = ExtResource("2_uvdjg")
+hframes = 2
+region_enabled = true
+region_rect = Rect2(64, 48, 32, 32)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
