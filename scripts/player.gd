@@ -20,7 +20,7 @@ class_name Player
 @export var stagger_length: float = 0.5
 @export var after_image_fade_speed: float = 1.0
 
-@export var health: int = 1
+@export var health: int = 3
 
 @export var iframe_length: float = 1.5
 
