@@ -268,9 +268,13 @@ func _physics_process(delta: float) -> void:
 		last_seen_player = player.global_position
 
 func _on_torch_snuffed(light: Light):
-	lighting_torch = true
-	torch_target = light.global_position + Vector2(0, 40)
-	torch = light
+	if light.can_enable:
+		lighting_torch = true
+		torch_target = light.global_position + Vector2(0, 40)
+		torch = light
+	else:
+		change_state(State.SUSPICIOUS)
+		last_seen_player = light.global_position + Vector2(0, 40)
 
 func _start_animation():
 	sprite.speed_scale = 1.0

@@ -68,12 +68,15 @@ func _process(_delta: float) -> void:
 		
 		if (result and angle_allowed) or distance < light_close_distance:
 			ray_end.append(result.position)
-			currently_in_light = currently_in_light or (result.collider.name == "LightHitbox"  or result.collider.name == "Player")
-			#lights.append(light_source)
-			is_colliding.append(result.collider.name == "LightHitbox" or result.collider.name == "Player")
 			
-			in_alert_light = in_alert_light or distance < light_source.alert_radius
-			light_source.in_light = true
+			var hit_player = result.collider.name == "LightHitbox" or result.collider.name == "Player"
+			
+			currently_in_light = currently_in_light or hit_player
+			#lights.append(light_source)
+			is_colliding.append(hit_player)
+			
+			in_alert_light = in_alert_light or (distance < light_source.alert_radius and hit_player)
+			light_source.in_light = hit_player
 		else:
 			ray_end.append(end)
 			is_colliding.append(false)
@@ -131,6 +134,7 @@ func _check_interact(light_source: PointLight2D):
 		light_source.disable()
 		if light_source.shader != null and light_source.can_disable:
 			light_source.shader.set_shader_parameter("type", 0)
+			get_parent().stagger_time = 0.0
 
 func _draw() -> void:
 	if show_debug_lines:

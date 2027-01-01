@@ -70,6 +70,7 @@ position = Vector2(532, 2)
 [node name="PatrolPoints" type="Node2D" parent="YSort/Guard" unique_id=1154610287]
 
 [node name="Point" parent="YSort/Guard/PatrolPoints" unique_id=546642490 instance=ExtResource("5_vcx5n")]
+position = Vector2(0, 17.405)
 
 [node name="Watcher" parent="YSort" unique_id=2031091467 instance=ExtResource("6_hhfj6")]
 position = Vector2(288, -17)

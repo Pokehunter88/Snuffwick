@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bhrk1xi4akil6" path="res://textures/watcher.png" id="1_y5rbt"]
 [ext_resource type="Script" uid="uid://c2qcw0f3t2rac" path="res://scripts/watcher.gd" id="2_fyf0u"]
+[ext_resource type="PackedScene" uid="uid://d25qcfphglkmp" path="res://scenes/kill_particle.tscn" id="3_fyf0u"]
 [ext_resource type="Texture2D" uid="uid://5xh8wnb5d27u" path="res://textures/symbols.png" id="3_uc1i2"]
 [ext_resource type="PackedScene" uid="uid://c10jfkyblblf5" path="res://scenes/main_light.tscn" id="4_acp5x"]
 
@@ -118,6 +119,16 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Gradient" id="Gradient_rmy4q"]
+interpolation_mode = 2
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_y5rbt"]
+gradient = SubResource("Gradient_rmy4q")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8000001, 0.20000002)
+
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_y5rbt"]
 polygon = PackedVector2Array(-0.5, 0.5, -0.25, -0.25, 0, -0.25, 0.25, -0.25, 0.5, 0.5, 0, -0.08333331)
 
@@ -130,6 +141,7 @@ region_rect = Rect2(0, 0, 15, 15)
 script = ExtResource("2_fyf0u")
 suspicious_color = Color(0.69, 0.55200005, 0, 1)
 alert_distance = 350.0
+particle_scene = ExtResource("3_fyf0u")
 
 [node name="Pupil" type="AnimatedSprite2D" parent="." unique_id=1671212565]
 light_mask = 2
@@ -143,12 +155,33 @@ position = Vector2(0, -15.35)
 sprite_frames = SubResource("SpriteFrames_u0xbq")
 animation = &"none"
 
+[node name="PurpleLight" type="PointLight2D" parent="." unique_id=1479392531]
+scale = Vector2(0.276, 0.276)
+color = Color(0.43137255, 0.52156866, 0.26666668, 1)
+energy = 2.0
+blend_mode = 1
+range_item_cull_mask = 36
+texture = SubResource("GradientTexture2D_y5rbt")
+texture_scale = 4.0
+
+[node name="ShadowLight" type="PointLight2D" parent="." unique_id=1857649261]
+scale = Vector2(0.09189214, 0.09189214)
+color = Color(0.43137255, 0.52156866, 0.26666668, 1)
+energy = 2.0
+range_item_cull_mask = 36
+shadow_enabled = true
+shadow_filter = 2
+shadow_item_cull_mask = 38
+texture = SubResource("GradientTexture2D_y5rbt")
+texture_scale = 4.0
+
 [node name="MainLight" parent="." unique_id=132259717 instance=ExtResource("4_acp5x")]
 scale = Vector2(0.5, 0.5)
 color = Color(0.28627452, 0.5294118, 1, 1)
 shadow_item_cull_mask = 23
 is_object = false
 can_disable = false
+can_enable = false
 angle = 90.0
 
 [node name="ObjectLight" parent="MainLight" index="0" unique_id=1933508581]
@@ -158,6 +191,6 @@ shadow_item_cull_mask = 16
 show_behind_parent = true
 scale = Vector2(2, 2)
 occluder = SubResource("OccluderPolygon2D_y5rbt")
-occluder_light_mask = 16
+occluder_light_mask = 48
 
 [editable path="MainLight"]

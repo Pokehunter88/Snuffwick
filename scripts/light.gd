@@ -9,6 +9,7 @@ signal light_enabled
 @export var alert_radius: float = 80.0
 @export var is_object: bool = true
 @export var can_disable: bool = true
+@export var can_enable: bool = true
 @export var angle: float = 0.0
 
 var in_light := false
@@ -26,7 +27,7 @@ func enable():
 	light_enabled.emit()
 
 func disable():
-	if can_disable:
+	if can_disable and enabled:
 		enabled = false
 		$ObjectLight.enabled = false
 		if is_object:

@@ -119,7 +119,7 @@ light_scale = 1.0
 [node name="Watcher" parent="YSort" unique_id=2031091467 instance=ExtResource("8_uva14")]
 position = Vector2(288, -17)
 turn_amount = 50.0
-light_scale = 1.665
+light_scale = 3.095
 
 [node name="Door" parent="YSort" unique_id=280872857 instance=ExtResource("7_xxvx7")]
 position = Vector2(512, -32)
