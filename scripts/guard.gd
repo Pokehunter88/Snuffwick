@@ -92,6 +92,8 @@ var torch_target := Vector2.ZERO
 var torch: Light
 var light_time: float = 0.0
 
+var stuck_time: float = 0.2
+
 func _ready() -> void:
 	state_sprite.play("none")
 	shader.set_shader_parameter("amount", 0.0)
@@ -118,7 +120,7 @@ func _physics_process(delta: float) -> void:
 		_stop_animation()
 		return
 	
-	Global.GuardState = str(State.find_key(state))
+	Global.GuardState = str(nav_agent.is_navigation_finished())
 	
 	$Marker.global_position = nav_agent.target_position
 	$Marker2.global_position = target
@@ -151,7 +153,13 @@ func _physics_process(delta: float) -> void:
 		else:
 			if suspicious_state == SuspiciousState.MOVING:
 				target = last_seen_player
-				if global_position.distance_to(last_seen_player) < 10:
+				
+				if nav_agent.is_navigation_finished():
+					stuck_time -= delta
+				else:
+					stuck_time = 0.2
+				
+				if global_position.distance_to(last_seen_player) < 10 or stuck_time < 0.0:
 					suspicious_state = SuspiciousState.LOOKING
 					suspicious_linger_time = suspicious_linger_length
 			if player_in_sight:
@@ -366,8 +374,8 @@ func _turn_animation():
 			start_angle = main_light.rotation
 
 func _look_for_player():
-	var origin = global_position
-	var player_position = player.global_position
+	var origin = global_position + nav_offset.position
+	var player_position = player.global_position + Vector2(0, 17)
 	var end = player_position + (origin.direction_to(player_position) * 64.0)
 	
 	var space_state = get_world_2d().direct_space_state

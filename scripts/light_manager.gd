@@ -32,7 +32,7 @@ func _process(_delta: float) -> void:
 	#lights = []
 	for light_source in light_sources:
 		var origin = light_source.global_position
-		var end = global_position
+		var end = global_position + Vector2(0, 17)
 		
 		var distance = origin.distance_to(end)
 		
@@ -100,7 +100,7 @@ func check_dash_position(dash_position: Vector2):
 	
 	for light_source in light_sources:
 		var origin = light_source.global_position
-		var end = dash_position
+		var end = dash_position + Vector2(0, 17)
 		
 		var distance = origin.distance_to(end)
 		
@@ -134,7 +134,7 @@ func _check_interact(light_source: PointLight2D):
 		light_source.disable()
 		if light_source.shader != null and light_source.can_disable:
 			light_source.shader.set_shader_parameter("type", 0)
-			get_parent().stagger_time = 0.0
+			get_parent().stagger_time = 0.01
 
 func _draw() -> void:
 	if show_debug_lines:

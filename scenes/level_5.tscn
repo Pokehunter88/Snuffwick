@@ -27,8 +27,8 @@ shader_parameter/type = 0
 shader_parameter/thickness = 1.0
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_s36qc"]
-vertices = PackedVector2Array(370, 210, 558, 270, 18, 270, 206, 210, 558, 18, 370, 148, 18, 18, 206, 148)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 1, 0, 5), PackedInt32Array(6, 4, 5, 7), PackedInt32Array(2, 6, 7, 3)])
+vertices = PackedVector2Array(558, 18, 558, 116, 494, 116, 114, 114, 114, 52, 558, 270, 18, 270, 114, 242, 370, 210, 494, 178, 558, 178, 46, 242, 18, 18, 46, 180, 370, 148, 206, 148, 206, 210, 114, 180, 46, 114, 46, 52)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(5, 6, 7, 8), PackedInt32Array(8, 9, 10, 5), PackedInt32Array(11, 7, 6), PackedInt32Array(11, 6, 12, 13), PackedInt32Array(9, 8, 14, 2), PackedInt32Array(3, 2, 14, 15), PackedInt32Array(16, 8, 7), PackedInt32Array(16, 7, 17, 15), PackedInt32Array(18, 3, 15, 17, 13), PackedInt32Array(12, 0, 4, 19), PackedInt32Array(18, 13, 12), PackedInt32Array(12, 19, 18)])
 source_geometry_mode = 1
 source_geometry_group_name = &"navigation"
 agent_radius = 18.0

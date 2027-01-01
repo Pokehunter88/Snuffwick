@@ -420,7 +420,7 @@ position = Vector2(25, -58)
 position = Vector2(-40, -40)
 
 [node name="Watcher" parent="YSort" unique_id=2031091467 instance=ExtResource("9_h3xc6")]
-position = Vector2(151, -72)
+position = Vector2(354, 476)
 
 [node name="TileMapWalls" type="TileMapLayer" parent="YSort" unique_id=2013314474 groups=["navigation"]]
 self_modulate = Color(0.6408, 0.6672, 0.72, 1)
