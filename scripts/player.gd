@@ -82,6 +82,7 @@ func take_damage(amount: int):
 	Global.ScreenShake = 2
 	Global.ScreenShakeSpeed = 14
 	health -= amount
+	Global.Command.health_indicator.change_health(health)
 	iframe_time = iframe_length
 	shader.set_shader_parameter("alpha_amount", 0.5)
 	if health <= 0:

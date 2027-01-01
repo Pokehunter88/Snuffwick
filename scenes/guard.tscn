@@ -561,6 +561,7 @@ animation = &"none"
 [node name="StickLantern" type="RigidBody2D" parent="GuardSprite" unique_id=732414607]
 show_behind_parent = true
 collision_layer = 8
+collision_mask = 17
 physics_material_override = SubResource("PhysicsMaterial_vd6r2")
 gravity_scale = 0.0
 lock_rotation = true

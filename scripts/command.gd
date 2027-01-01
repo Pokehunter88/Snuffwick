@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@onready var health_indicator := $Control/HealthIndicator
+
 func _ready() -> void:
 	Global.Command = self
 

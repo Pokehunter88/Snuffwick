@@ -54,6 +54,8 @@ func change_scene(scene_name: String, fade_duration: float = 0.4) -> void:
 	var error := get_tree().change_scene_to_file(scene_path + scene_name + ".tscn")
 	if error != OK:
 		push_error("Failed to load scene: " + scene_name)
+	
+	Global.Command.health_indicator.change_health(3)
 
 	var fade_in_tween := create_tween()
 	fade_in_tween.tween_property(transition_rect, "modulate:a", 0.0, fade_duration)
